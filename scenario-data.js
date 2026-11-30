@@ -199,7 +199,7 @@ export const researchSources = {
     kind: 'FIELD CHEATSHEET'
   },
   pentestBookAws: {
-    label: 'IMDS, S3, IAM, EBS, EC2, Lambda, RDS, ECR, Cognito, and Systems Manager sections; unlicensed upstream, linked but not copied',
+    label: 'IMDS, S3, IAM, EBS, EC2, Lambda, RDS, ECR, and Systems Manager commands; copied onto service pages with attribution, prose linked',
     publisher: 'Pentest Book / six2dez',
     url: 'https://github.com/six2dez/pentest-book/blob/fef2fe741876d7bd6552f93ca10998fbfa7070c7/enumeration/cloud/aws.md',
     kind: 'FIELD CHEATSHEET'

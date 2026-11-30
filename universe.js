@@ -17,7 +17,7 @@ import {commandFor} from './defensive-commands.js';
 import {communityDetections,detectionsForService,detectionCoverage,detectionSearchText,detectionLibraryUrl,detectionReviewDate} from './community-detections.js';
 import {scenarios,scenarioById,scenariosForService,scenarioSources,researchForDomain,researchSources} from './scenario-data.js';
 import {hacktricksServiceResearch,hacktricksCoverageGaps,hacktricksForService,hacktricksSearchText,hacktricksReviewCommit,hacktricksReviewDate} from './hacktricks-data.js';
-import {rayrt,pentestBook,pentestBookCommit,rayrtServiceCommands,rayrtAccountWide,pentestBookSections,cheatsheetsForService,cheatsheetCommandCount,cheatsheetSearchText,cheatsheetReviewDate} from './cheatsheet-data.js';
+import {rayrt,pentestBook,pentestBookCommit,rayrtServiceCommands,rayrtAccountWide,pentestBookServiceCommands,pentestBookAccountWide,pentestBookSections,cheatsheetsForService,cheatsheetCommandCount,cheatsheetSearchText,cheatsheetReviewDate} from './cheatsheet-data.js';
 import {currentNewsItems,newsForService,newsSearchText,newsSnapshotState,onNewsIntelUpdate} from './news-intel.js';
 
 const $=s=>document.querySelector(s);
@@ -148,24 +148,31 @@ function hacktricksCard(item){
   if(!item)return `<div class="service-research-gap"><span>HACKTRICKS CLOUD / COVERAGE GAP</span><p>No direct HackTricks service page is mapped to this node. TRACE does not borrow a neighboring service page to imply coverage.</p></div>`;
   return `<article class="service-research-card"><div class="service-research-head"><span>HACKTRICKS CLOUD / SERVICE RESEARCH</span><small>REVIEWED ${esc(hacktricksReviewDate.toUpperCase())}</small></div><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p><ul>${item.focus.map(point=>`<li>${esc(point)}</li>`).join('')}</ul><div class="service-research-links">${linkOut(item.url,'Read live research')}${linkOut(item.reviewedSource,`Reviewed source @ ${hacktricksReviewCommit.slice(0,7)}`)}</div></article>`;
 }
+function commandCountLabel(groups){const count=cheatsheetCommandCount(groups);return `${count} command${count===1?'':'s'}`;}
 function cheatsheetCommands(groups){
   return groups.map(item=>`<h4>${esc(item.title)}</h4><dl>${item.commands.map(entry=>`<dt>${esc(entry.label)}</dt><dd><pre><code>${esc(entry.code)}</code></pre></dd>`).join('')}</dl>`).join('');
 }
 function rayrtAttribution(){
   return `<p class="cheatsheet-license">Copied from <a href="${esc(rayrt.url)}" target="_blank" rel="noopener noreferrer">${esc(rayrt.title)}</a> by ${esc(rayrt.author)}, licensed <a href="${esc(rayrt.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(rayrt.license)}</a>. Changes: ${rayrt.changes.map(esc).join(' ')}</p>`;
 }
-// RayRT commands are copied (CC BY 4.0). Pentest Book is unlicensed, so it is link-only.
+function pentestBookAttribution(){
+  return `<p class="cheatsheet-license">Commands copied from <a href="${esc(pentestBook.url)}" target="_blank" rel="noopener noreferrer">${esc(pentestBook.title)}</a> by ${esc(pentestBook.author)} at commit <a href="${esc(pentestBook.reviewedSource)}" target="_blank" rel="noopener noreferrer">${esc(pentestBookCommit.slice(0,7))}</a>. ${esc(pentestBook.license)} upstream. Changes: ${pentestBook.changes.map(esc).join(' ')} Not copied: ${esc(pentestBook.notCopied)}</p>`;
+}
+// RayRT commands are copied under CC BY 4.0. Pentest Book publishes no license,
+// so only its functional commands are copied; its prose stays behind the links.
 function cheatsheetCard(serviceId){
-  const {commands,sections}=cheatsheetsForService(serviceId);
-  if(!commands.length&&!sections.length)return `<div class="cheatsheet-gap"><span>FIELD CHEATSHEETS / NOT MAPPED</span><p>Neither field cheatsheet has a section for this service. TRACE does not substitute a neighboring service's commands.</p></div>`;
-  const rayrtBlock=commands.length?`<div class="service-research-head"><span>RAYRT / AWS PENTESTING CHEATSHEET</span><small>${esc(rayrt.license)}</small></div><details><summary>${cheatsheetCommandCount(commands)} commands, copied with attribution</summary>${cheatsheetCommands(commands)}${rayrtAttribution()}</details>`:'';
-  const bookBlock=sections.length?`<div class="service-research-head"><span>PENTEST BOOK / ${esc(pentestBook.author.toUpperCase())}</span><small>LINK ONLY · ${esc(pentestBookCommit.slice(0,7))}</small></div><ul class="cheatsheet-sections">${sections.map(item=>`<li><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.heading)} <span>↗</span></a><small>${esc(item.focus)}</small></li>`).join('')}</ul><p class="cheatsheet-license">The upstream repository publishes no license, so TRACE links to these sections without copying them. Headings were checked against commit <a href="${esc(sections[0].reviewedSource)}" target="_blank" rel="noopener noreferrer">${esc(pentestBookCommit.slice(0,7))}</a> on ${esc(cheatsheetReviewDate)}.</p>`:'';
+  const {commands,bookCommands,sections}=cheatsheetsForService(serviceId);
+  if(!commands.length&&!bookCommands.length&&!sections.length)return `<div class="cheatsheet-gap"><span>FIELD CHEATSHEETS / NOT MAPPED</span><p>Neither field cheatsheet has a section for this service. TRACE does not substitute a neighboring service's commands.</p></div>`;
+  const rayrtBlock=commands.length?`<div class="service-research-head"><span>RAYRT / AWS PENTESTING CHEATSHEET</span><small>${esc(rayrt.license)}</small></div><details><summary>${commandCountLabel(commands)}, copied with attribution</summary>${cheatsheetCommands(commands)}${rayrtAttribution()}</details>`:'';
+  const bookCommandBlock=bookCommands.length?`<details><summary>${commandCountLabel(bookCommands)}, copied with attribution</summary>${cheatsheetCommands(bookCommands)}${pentestBookAttribution()}</details>`:'';
+  const bookLinks=sections.length?`<ul class="cheatsheet-sections">${sections.map(item=>`<li><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.heading)} <span>↗</span></a><small>${esc(item.focus)}</small></li>`).join('')}</ul>`:'';
+  const bookBlock=bookCommands.length||sections.length?`<div class="service-research-head"><span>PENTEST BOOK / ${esc(pentestBook.author.toUpperCase())}</span><small>COMMIT ${esc(pentestBookCommit.slice(0,7))}</small></div>${bookCommandBlock}${bookLinks}`:'';
   return `<article class="cheatsheet-card">${rayrtBlock}${bookBlock}</article>`;
 }
 function cheatsheetSourceNote(){
-  const commandNodes=Object.keys(rayrtServiceCommands),sectionNodes=Object.keys(pentestBookSections);
+  const commandNodes=Object.keys(rayrtServiceCommands),bookNodes=Object.keys(pentestBookServiceCommands);
   const names=ids=>ids.map(id=>`<a href="#/service/${id}">${esc(serviceById(id).name)}</a>`).join(' · ');
-  return `<section class="sources-note cheatsheet-source-note"><strong>Field cheatsheets · reviewed ${esc(cheatsheetReviewDate)}</strong><p>${esc(rayrt.author)}'s <a href="${esc(rayrt.url)}" target="_blank" rel="noopener noreferrer">${esc(rayrt.title)}</a> (${esc(rayrt.license)}) is copied onto ${commandNodes.length} service pages: ${names(commandNodes)}.</p><p><a href="${esc(pentestBook.url)}" target="_blank" rel="noopener noreferrer">${esc(pentestBook.title)}</a> by ${esc(pentestBook.author)} has no published license, so ${sectionNodes.length} service pages link to its sections without copying them: ${names(sectionNodes)}.</p><details><summary>RayRT commands with no direct service node</summary>${cheatsheetCommands(rayrtAccountWide)}${rayrtAttribution()}</details></section>`;
+  return `<section class="sources-note cheatsheet-source-note"><strong>Field cheatsheets · reviewed ${esc(cheatsheetReviewDate)}</strong><p>${esc(rayrt.author)}'s <a href="${esc(rayrt.url)}" target="_blank" rel="noopener noreferrer">${esc(rayrt.title)}</a> (${esc(rayrt.license)}) is copied onto ${commandNodes.length} service pages: ${names(commandNodes)}.</p><p>Commands from <a href="${esc(pentestBook.url)}" target="_blank" rel="noopener noreferrer">${esc(pentestBook.title)}</a> by ${esc(pentestBook.author)} are copied onto ${bookNodes.length} service pages: ${names(bookNodes)}. ${esc(pentestBook.license)} upstream, so TRACE copies commands and tool invocations only and links to the sections for the author's explanations.</p><details><summary>RayRT commands with no direct service node</summary>${cheatsheetCommands(rayrtAccountWide)}${rayrtAttribution()}</details><details><summary>Pentest Book commands with no direct service node</summary>${cheatsheetCommands(pentestBookAccountWide)}${pentestBookAttribution()}</details></section>`;
 }
 function newsIntelForService(serviceId){
   const state=newsSnapshotState();
