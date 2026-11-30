@@ -192,6 +192,18 @@ export const researchSources = {
     url: 'https://github.com/jassics/awesome-aws-security/blob/b613b720f0c2d68636e9f3bfc0e4b295a8848241/README.md',
     kind: 'CURATED INDEX'
   },
+  rayrtCheatsheet: {
+    label: 'AWS enumeration, cross-account recon, persistence, and Pacu commands; copied onto service pages under CC BY 4.0',
+    publisher: 'AWS Pentesting Cheatsheet / RayRT',
+    url: 'https://rayrt.gitlab.io/posts/AWS-Pentest-Cheatsheet/',
+    kind: 'FIELD CHEATSHEET'
+  },
+  pentestBookAws: {
+    label: 'IMDS, S3, IAM, EBS, EC2, Lambda, RDS, ECR, Cognito, and Systems Manager sections; unlicensed upstream, linked but not copied',
+    publisher: 'Pentest Book / six2dez',
+    url: 'https://github.com/six2dez/pentest-book/blob/fef2fe741876d7bd6552f93ca10998fbfa7070c7/enumeration/cloud/aws.md',
+    kind: 'FIELD CHEATSHEET'
+  },
   awsDetectionLab: {
     label: 'Eight native CloudWatch Logs metric-filter detections with telemetry, response, false-positive, and tuning notes',
     publisher: 'AWS Detection Engineering Lab / Jan Paul Sanchez Sierra',

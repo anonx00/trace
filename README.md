@@ -48,6 +48,8 @@ The service research layer maps 36 TRACE nodes to exact [HackTricks Cloud AWS se
 
 The attack-research index also includes commit-pinned references from [OffensiveCloud](https://github.com/lutzenfried/OffensiveCloud/tree/main/AWS), the [AWS Detection Engineering Lab](https://github.com/JpsBookOfLife/aws-detection-engineering-lab/tree/main/detections), and [Awesome AWS Security](https://github.com/jassics/awesome-aws-security). The lab's eight native CloudWatch metric-filter files are listed as research references rather than presented as detections.ai community cards.
 
+**Field cheatsheets** appear on service pages. Commands from RayRT's [AWS Pentesting Cheatsheet](https://rayrt.gitlab.io/posts/AWS-Pentest-Cheatsheet/) are copied onto nine service nodes under its [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license, with attribution and a list of TRACE's corrections. The [Pentest Book AWS page](https://www.pentest-book.com/enumeration/cloud/aws) by six2dez publishes no license, so 13 nodes link to its sections at commit [`fef2fe7`](https://github.com/six2dez/pentest-book/blob/fef2fe741876d7bd6552f93ca10998fbfa7070c7/enumeration/cloud/aws.md) and summarize them in TRACE's own words without copying text. Commands that query no TRACE node, such as CodeDeploy and ScoutSuite, stay on the Sources page.
+
 CloudFormation node enrichment was prompted by three rows in the MIT-labeled [Cybersecurity Attack Dataset](https://huggingface.co/datasets/savaniDhruv/Cybersecurity_Attack_Dataset/tree/878cd3b46278018e17a1aa9333ff67896fe5fa03); one resulting field note uses row 10297 as its discovery prompt. TRACE treats that undocumented, mixed simulated corpus as discovery input only: it pins the reviewed revision and file hash, imports none of its prose or detection logic, corrects unsupported claims, and publishes only mechanics independently verified against claim-specific AWS and MITRE sources. The measurements, retained row IDs, and explicit rejects are preserved in the [dataset review](docs/cybersecurity-attack-dataset-review.md).
 
 TRACE preserves native rule language instead of translating everything into generic SQL. Each detection records its contributor, collection, MITRE mapping, telemetry dependency, and tuning guidance. The UI distinguishes exact upstream selections from publisher summaries and leaves unmapped services visible as coverage gaps.
@@ -125,6 +127,7 @@ python scripts/test_import_docs.py
 npm run test:scenarios
 npm run test:detections
 npm run test:hacktricks
+npm run test:cheatsheets
 npm run test:commands
 npm run test:ui
 npm run test:first-trace
