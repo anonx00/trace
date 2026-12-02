@@ -48,6 +48,8 @@ The service research layer maps 36 TRACE nodes to exact [HackTricks Cloud AWS se
 
 The attack-research index also includes commit-pinned references from [OffensiveCloud](https://github.com/lutzenfried/OffensiveCloud/tree/main/AWS), the [AWS Detection Engineering Lab](https://github.com/JpsBookOfLife/aws-detection-engineering-lab/tree/main/detections), and [Awesome AWS Security](https://github.com/jassics/awesome-aws-security). The lab's eight native CloudWatch metric-filter files are listed as research references rather than presented as detections.ai community cards.
 
+**Detection catalog.** Each service's Detections tab lists AWS rules from the [Rulehound MITRE ATT&CK detection catalog](https://docs.google.com/spreadsheets/d/1P47cptGeHkjCbmeWXQ7wiQavjTa6DgeZxRW9H6hC4sY/htmlview): Sigma, Elastic, Splunk, Panther, and Anvilogic rules, about 800 of the catalog's 12,000. They sit below TRACE's reviewed rules and are labelled as imported, not reviewed. Each rule links to its source file and shows the keyword that mapped it to the service. Rules for services TRACE doesn't map yet, such as Bedrock and SES, are listed on the Sources page. The `Refresh Rulehound AWS detections` workflow runs daily at 09:30 UTC. It reads every tab, rebuilds `generated/rulehound-aws.json` with `scripts/import_rulehound.py`, validates it, and commits and redeploys only when the AWS rule set changes. It refuses to publish if the rule count drops by more than 20%.
+
 **Field commands and counters.** Each service's Intel tab groups copied attack commands by phase: from outside, identify, enumerate, reach credentials and data, escalate, and tools. Every command group names its source. A group that has an AWS-documented defense links to it in the Defense tab, where each counter card cites exactly one AWS page and gives a check or fix command. There are 18 counters across 15 services.
 
 - RayRT's [AWS Pentesting Cheatsheet](https://rayrt.gitlab.io/posts/AWS-Pentest-Cheatsheet/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): 71 commands, with TRACE's corrections listed.
@@ -132,6 +134,7 @@ npm run test:scenarios
 npm run test:detections
 npm run test:hacktricks
 npm run test:cheatsheets
+npm run test:rulehound
 npm run test:commands
 npm run test:ui
 npm run test:first-trace
