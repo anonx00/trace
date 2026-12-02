@@ -358,7 +358,7 @@ def main() -> int:
     else:
         print(f'Created: {len(rules)} AWS rules.')
 
-    OUT.write_text(render(data), encoding='utf-8')
+    OUT.write_text(render(data), encoding='utf-8', newline='\n')
     print(f'Wrote {OUT.relative_to(ROOT)} ({data["stats"]["mapped"]} mapped to TRACE services, {data["stats"]["unmapped"]} unmapped).')
     return 0
 
