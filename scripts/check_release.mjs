@@ -25,7 +25,10 @@ const root=new URL('../dist/',import.meta.url);
 const {release,assets}=JSON.parse(await readFile(new URL('release.json',root),'utf8'));
 const html=await readFile(new URL('index.html',root),'utf8');
 assert.ok(html.includes(`universe.${release}.js`),'The HTML must use this release’s router');
-assert.ok(html.includes(`workspace.${release}.css`));
+assert.ok(html.includes(`trace.${release}.css`),'The HTML must load this release’s single stylesheet bundle');
+assert.equal((html.match(/rel="stylesheet"/g)||[]).length,1,'Exactly one render-blocking stylesheet');
+assert.ok((html.match(/rel="modulepreload"/g)||[]).length>=20,'The module graph must be preloaded');
+assert.ok(html.includes('rel="preload" href="./generated/docs.json"'),'docs.json must start downloading with the HTML');
 const outputs=new Set(Object.values(assets));
 for(const [source,file] of Object.entries(assets)){
   assert.ok(file.includes(`.${release}.`));

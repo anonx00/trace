@@ -48,7 +48,11 @@ async function load(){
   }
   listeners.forEach(listener=>{try{listener(state);}catch{}});
 }
-load();
+// The snapshot is ~300 KB and no first paint needs it, so it starts when the
+// browser is idle, or immediately when a view asks for it.
+let started=false;
+export function ensureRulehound(){if(!started){started=true;load();}return state;}
+(window.requestIdleCallback||(fn=>setTimeout(fn,1200)))(()=>ensureRulehound(),{timeout:2500});
 
 export const rulehoundState=()=>state;
 export const rulehoundForService=id=>state.byService.get(id)||[];

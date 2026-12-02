@@ -31,14 +31,14 @@ export function mountResearchHome(root,{topicCount=0,openSearch,initialLesson}={
   const serviceList=matchMedia('(max-width:1100px)');
   const base=()=>detail&&!compact.matches?{x:0,y:0,w:1280,h:840}:compact.matches?{x:0,y:0,w:720,h:1030}:{x:0,y:0,w:1160,h:560};
   let camera=base();
-  let flowFrame=0,flowTime=0,flowLast=null,overviewFlows=[];
+  let flowFrame=0,flowTime=0,flowLast=null,overviewFlows=[],stageVisible=true;
   function animateFlows(time){
     flowFrame=0;if(paused||storyMode||detail)return;
     flowTime+=flowLast===null?0:Math.min(time-flowLast,100);flowLast=time;
     overviewFlows.forEach(({path,dot,length},i)=>{const point=path.getPointAtLength((flowTime%((8+i)*1000))/((8+i)*1000)*length);dot.setAttribute('transform',`translate(${point.x} ${point.y})`);});
     flowFrame=requestAnimationFrame(animateFlows);
   }
-  function syncFlows(){cancelAnimationFrame(flowFrame);flowLast=null;if(!paused&&!storyMode&&!detail)flowFrame=requestAnimationFrame(animateFlows);}
+  function syncFlows(){cancelAnimationFrame(flowFrame);flowLast=null;if(!paused&&!storyMode&&!detail&&stageVisible)flowFrame=requestAnimationFrame(animateFlows);}
   const abort=new AbortController(), on=(el,event,fn)=>el.addEventListener(event,fn,{signal:abort.signal});
   document.title='TRACE — Follow the thread. Understand AWS.';
   const fieldCommandTotal=services.reduce((total,service)=>total+cheatsheetCommandCount(cheatsheetsForService(service.id).groups),0);
@@ -79,7 +79,6 @@ export function mountResearchHome(root,{topicCount=0,openSearch,initialLesson}={
       </div>
     </section>
     <section class="atlas-reading" aria-label="Guided research"><div class="atlas-reading-heading"><div><p class="atlas-eyebrow">A PLACE TO START</p><h2>Follow a question.<br>Find the connections.</h2></div><a href="#/paths">All research paths <span>↗</span></a></div><div class="atlas-paths">${scenarios.slice(0,3).map((s,i)=>`<a class="atlas-path" href="#/scenario/${s.id}"><div><span>FIELD NOTE / 0${i+1}</span><b>↗</b></div><h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p><div class="atlas-path-services">${s.services.slice(0,5).map(id=>`<span style="--node:${domainFor(id).color}">${esc(serviceById(id).short)}</span>`).join('<i>→</i>')}</div><small>${s.services.length} services · ${detectionCoverage(s.services).length} reviewed rules</small></a>`).join('')}</div></section>
-    <footer class="atlas-footer"><span>TRACE. <b>INDEPENDENT SECURITY RESEARCH</b></span><a href="#/sources">AWS documentation · reviewed and catalog detections · field commands ↗</a></footer>
   </section>`;
   const coverage=document.createElement('section');coverage.className='atlas-coverage';coverage.setAttribute('aria-label','Research coverage');
   const mappedServices=services.filter(service=>detectionsForService(service.id).length).length;
@@ -99,6 +98,9 @@ export function mountResearchHome(root,{topicCount=0,openSearch,initialLesson}={
   abort.signal.addEventListener('abort',stopCatalogSync);
   const page=root.querySelector('.research-home'),stage=page.querySelector('.atlas-stage'),svg=page.querySelector('.atlas-graph'),preview=page.querySelector('.atlas-preview');
   const field=mountField(stage,paused);
+  // Flow markers only animate while the map is on screen.
+  const flowObserver=new IntersectionObserver(([entry])=>{stageVisible=entry.isIntersecting;syncFlows();});
+  flowObserver.observe(stage);abort.signal.addEventListener('abort',()=>flowObserver.disconnect());
   function showPreview(domain,service=null) {
     selected=domain;
     const p=service?profileFor(service.id):null,rules=service?detectionsForService(service.id):[],scope=service?[service.id]:domain.services;
@@ -146,10 +148,12 @@ export function mountResearchHome(root,{topicCount=0,openSearch,initialLesson}={
     }).join('');
     else {
       const hub=compact.matches?{x:360,y:470}:{x:580,y:280};
-      links=domainPoints.map(({d,x,y},i)=>{const end=y+(y<hub.y?92:-76),middle=(end+hub.y)/2,path=`M${hub.x},${hub.y} V${middle} H${x} V${end}`;return `<g class="atlas-domain-route ${activeDomain&&d.id!==activeDomain?'scope-muted':''}" data-domain-id="${d.id}" style="--node:${d.color}"><path class="atlas-nav-line" id="atlas-line-${i}" d="${path}"/><circle class="atlas-flow" r="2" fill="${d.color}" transform="translate(${hub.x} ${hub.y})"/></g>`;}).join('');
+      // Each domain connects to the hub with a smooth S-curve in its own color,
+      // ending in a port where the curve meets the domain card.
+      links=domainPoints.map(({d,x,y},i)=>{const end=y+(y<hub.y?92:-76),middle=(end+hub.y)/2,path=`M${hub.x},${hub.y} C${hub.x},${middle} ${x},${middle} ${x},${end}`;return `<g class="atlas-domain-route ${activeDomain&&d.id!==activeDomain?'scope-muted':''}" data-domain-id="${d.id}" style="--node:${d.color}"><path class="atlas-nav-line" id="atlas-line-${i}" d="${path}"/><circle class="atlas-port" cx="${x}" cy="${end}" r="3.5"/><circle class="atlas-flow" r="2" fill="${d.color}" transform="translate(${hub.x} ${hub.y})"/></g>`;}).join('');
     }
     const hub=compact.matches?{x:360,y:470}:{x:580,y:280};
-    svg.innerHTML=`<defs><marker id="atlas-direction" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#63834e" stroke-width="1.5"/></marker><marker id="atlas-direction-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#b66d40" stroke-width="1.5"/></marker><marker id="atlas-direction-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#63834e" stroke-width="1.5"/></marker></defs><g class="world-layer atlas-world">${panels}<g class="atlas-links">${links}</g>${!detail?`<g class="atlas-center" transform="translate(${hub.x} ${hub.y})" aria-hidden="true"><circle class="atlas-center-ring" r="50"/><rect x="-63" y="-29" width="126" height="58" rx="12"/><text y="-1">AWS</text><text class="atlas-center-sub" y="17">SECURITY ATLAS</text></g>`:''}${nodes}</g>`;
+    svg.innerHTML=`<defs><marker id="atlas-direction" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#63834e" stroke-width="1.5"/></marker><marker id="atlas-direction-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#b66d40" stroke-width="1.5"/></marker><marker id="atlas-direction-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#63834e" stroke-width="1.5"/></marker></defs><g class="world-layer atlas-world">${panels}<g class="atlas-links">${links}</g>${!detail?`<g class="atlas-center" transform="translate(${hub.x} ${hub.y})" aria-hidden="true"><circle class="atlas-center-halo" r="86"/><circle class="atlas-center-ring" r="50"/><rect x="-63" y="-29" width="126" height="58" rx="12"/><text y="-1">AWS</text><text class="atlas-center-sub" y="17">SECURITY ATLAS</text></g>`:''}${nodes}</g>`;
     svg.classList.toggle('atlas-detail-view',detail);
     if(!detail){
       svg.querySelectorAll('.atlas-domain-node').forEach(node=>{

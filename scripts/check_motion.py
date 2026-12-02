@@ -36,6 +36,9 @@ with sync_playwright() as p:
     expect(page.locator('.story-motion')).to_have_attribute('aria-label','Resume path animation')
     assert stop.evaluate("e=>getComputedStyle(e,'::before').animationPlayState")=='paused'
     page.goto('http://127.0.0.1:4173',wait_until='networkidle')
+    # Domain flow markers animate only while the map is on screen.
+    page.locator('.atlas-stage').evaluate('e=>e.scrollIntoView({block:"center"})')
+    page.wait_for_timeout(120)
     flow=page.locator('.atlas-flow').first
     a=flow.evaluate(position)
     page.wait_for_function("previous=>{const m=document.querySelector('.atlas-flow').getCTM();return m.e!==previous[0]||m.f!==previous[1]}",arg=a,timeout=3000)

@@ -19,7 +19,7 @@ import {scenarios,scenarioById,scenariosForService,scenarioSources,researchForDo
 import {hacktricksServiceResearch,hacktricksCoverageGaps,hacktricksForService,hacktricksSearchText,hacktricksReviewCommit,hacktricksReviewDate} from './hacktricks-data.js';
 import {rayrt,pentestBook,pentestBookCommit,rayrtAccountWide,pentestBookAccountWide,hacktricksMethodology,hacktricksMethodologyCommit,hacktricksMethodologySteps,hacktricksDetectionNote,hacktricksTools,hacktricksLabs,hacktricksDebug,fieldPhases,fieldSources,cheatsheetsForService,cheatsheetCommandCount,cheatsheetSearchText,cheatsheetReviewDate} from './cheatsheet-data.js';
 import {fieldCounters,counterById,countersForService,counterSearchText} from './field-counters.js';
-import {rulehoundState,rulehoundForService,rulehoundUnmapped,rulehoundSearchText,onRulehoundUpdate} from './rulehound.js';
+import {rulehoundState,rulehoundForService,rulehoundUnmapped,rulehoundSearchText,onRulehoundUpdate,ensureRulehound} from './rulehound.js';
 import {currentNewsItems,newsForService,newsSearchText,newsSnapshotState,onNewsIntelUpdate} from './news-intel.js';
 
 const $=s=>document.querySelector(s);
@@ -262,7 +262,7 @@ function catalogRow(rule,serviceId){
 const vendorCounts=rules=>Object.entries(rules.reduce((acc,rule)=>(acc[rule.vendor]=(acc[rule.vendor]||0)+1,acc),{})).sort((a,b)=>b[1]-a[1]);
 // Auto-imported catalog rules sit below the reviewed rules and say so.
 function rulehoundSection(serviceId){
-  const state=rulehoundState();
+  const state=ensureRulehound();
   if(state.phase==='loading')return '<p class="empty-note">Loading the detection catalog…</p>';
   if(state.phase!=='ready')return '<p class="empty-note">The detection catalog is unavailable right now. The reviewed rules above are unaffected.</p>';
   const rules=rulehoundForService(serviceId);
@@ -272,7 +272,7 @@ function rulehoundSection(serviceId){
   return `<section class="catalog-rules">${head}<p class="catalog-intro">${vendors.map(([name])=>esc(name)).join(', ')} rules whose title or file name names this service, from the ${outLink(state.source?.sheet||'#','Rulehound catalog')}. Imported automatically each day and matched by keyword; TRACE has not reviewed them. Each opens the rule itself.</p><div class="catalog-vendors">${vendors.map(([name,count])=>`<span>${esc(name)} <b>${count}</b></span>`).join('')}</div><ol class="catalog-list">${rules.slice(0,8).map(rule=>catalogRow(rule,serviceId)).join('')}</ol>${rules.length>8?`<details class="catalog-more"><summary>Show ${rules.length-8} more</summary><ol class="catalog-list">${rules.slice(8).map(rule=>catalogRow(rule,serviceId)).join('')}</ol></details>`:''}</section>`;
 }
 function rulehoundSourceIndex(){
-  const state=rulehoundState();
+  const state=ensureRulehound();
   if(state.phase==='loading')return '<p class="empty-note">Loading the detection catalog…</p>';
   if(state.phase!=='ready')return '<p class="empty-note">The detection catalog is unavailable right now.</p>';
   const unmapped=rulehoundUnmapped(),mapped=state.rules.length-unmapped.length;

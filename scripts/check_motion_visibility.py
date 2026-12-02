@@ -14,6 +14,10 @@ def contrast(color):
     rgb=[float(x) for x in re.findall(r'[\d.]+',color)[:3]]
     return (luminance([242,244,233])+.05)/(luminance(rgb)+.05)
 def check_dot(dot):
+    # Markers animate only while on screen, so bring this one into view first.
+    # A moving marker never settles, so skip Playwright's stability wait.
+    dot.evaluate('e=>e.scrollIntoView({block:"center"})')
+    dot.page.wait_for_timeout(120)
     style=dot.evaluate(STYLE)
     assert style['opacity']==1,style
     effective_opacity=dot.evaluate('e=>{let opacity=1;while(e){opacity*=Number(getComputedStyle(e).opacity);e=e.parentElement}return opacity}')

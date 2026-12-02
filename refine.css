@@ -118,3 +118,51 @@ body .brand-sub{font-size:10px;color:#56645a;letter-spacing:2.2px}
 #view .evidence-list i{border-color:#9fb08c}
 #view .thread-art-caption span{font-size:10px}
 #view .mind-node-kicker i{font-size:9px}#view .atlas-segment button.active small{color:#4a5a43}
+
+/* ---------------------------------------------------------------------------
+   Atlas graphics: the home domain map reads as one connected network. */
+#view .atlas-nav-line{fill:none;stroke:var(--node);stroke-opacity:.5;stroke-width:1.6;stroke-dasharray:none;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke-opacity .2s var(--t-ease),stroke-width .2s var(--t-ease)}
+#view .atlas-port{fill:var(--t-card);stroke:var(--node);stroke-width:1.6;vector-effect:non-scaling-stroke}
+#view .atlas-domain-route:hover .atlas-nav-line,#view .atlas-graph.has-preview .atlas-domain-route.atlas-related .atlas-nav-line{stroke-opacity:.95;stroke-width:2.4}
+#view .atlas-graph.has-preview .atlas-domain-route:not(.atlas-related){opacity:.22}
+#view .atlas-center-halo{fill:#eef1e3;fill-opacity:.55;stroke:#d6dfc9;stroke-width:1;vector-effect:non-scaling-stroke}
+#view .atlas-center-ring{fill:none;stroke:#b9c6a8;stroke-width:1;stroke-dasharray:2 5;opacity:.9}
+#view .atlas-center rect{fill:var(--t-card);stroke:#b9c6a8;filter:drop-shadow(0 6px 14px rgba(34,54,42,.12))}
+#view .atlas-center text{fill:var(--t-forest)}
+#view .atlas-center text:not(.atlas-center-sub){letter-spacing:5px}
+#view .atlas-center .atlas-center-sub{fill:var(--t-muted);letter-spacing:1.6px}
+@media(min-width:1101px){
+  #view .atlas-grid{align-items:stretch}
+  #view .atlas-map-area{display:flex;flex-direction:column}
+  #view .atlas-map-area:not(:has(.atlas-detail-view))>.atlas-stage{flex:1 1 auto;height:auto;min-height:560px}
+}
+
+/* Service and domain graphs: clearer edges, a steadier current node. */
+#view .mind-page svg :is(.mind-edge,.edge-line,.graph-edge) path{stroke-linecap:round}
+
+/* Map pages: keep the connection map in view while the inspector scrolls. */
+#view .mind-workspace{overflow:clip}
+@media(min-width:1101px){
+  #view .mind-grid{align-items:start}
+  #view .mind-grid>.explore-column{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+
+/* ---------------------------------------------------------------------------
+   Site footer: the same close on every page. */
+.site-footer{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px 40px;max-width:1340px;margin:64px auto 0;padding:40px 30px 34px;border-top:1px solid var(--t-line);color:var(--t-muted);font-size:13px}
+.site-footer-mark{font:600 20px/1 "Space Grotesk",sans-serif;letter-spacing:3px;color:var(--t-ink);text-decoration:none}
+.site-footer-mark span{color:var(--t-rust)}
+.site-footer-brand p{max-width:420px;margin:12px 0 0;line-height:1.65;text-wrap:pretty}
+.site-footer nav{display:flex;flex-direction:column;gap:9px}
+.site-footer nav b{margin-bottom:3px;color:#4f5d47;font:10px/1.4 var(--mono,ui-monospace,monospace);font-weight:400;letter-spacing:1.4px;text-transform:uppercase}
+.site-footer nav a{color:var(--t-forest);text-decoration:none;width:fit-content;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s var(--t-ease)}
+.site-footer nav a:hover{background-size:100% 1px}
+.site-footer-note{grid-column:1/-1;margin:6px 0 0;padding-top:18px;border-top:1px solid var(--t-line-soft);font-size:12px;line-height:1.6}
+@media(max-width:900px){.site-footer{grid-template-columns:repeat(3,minmax(0,1fr));padding:34px 22px 30px}.site-footer-brand{grid-column:1/-1}}
+@media(max-width:520px){.site-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.site-footer nav:last-of-type{grid-column:1/-1}}
+
+/* Page changes settle in rather than snapping. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes trace-enter{from{transform:translateY(6px)}to{transform:none}}
+  #view>*{animation:trace-enter .26s var(--t-ease) both}
+}
