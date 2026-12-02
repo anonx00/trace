@@ -1,0 +1,120 @@
+/* TRACE refinement layer. Loaded last.
+   Same ivory/forest palette, Georgia display type, DM Sans text, and mono labels,
+   applied as one system: shared tokens, one active state, one button family,
+   consistent card motion, and a measured entrance on the home page. */
+
+:root{
+  --t-paper:#f7f5f0;
+  --t-card:#fffdf7;
+  --t-panel:#eef1e3;
+  --t-line:#d6dfc9;
+  --t-line-soft:#e3e9d9;
+  --t-ink:#22362a;
+  --t-forest:#2c4536;
+  --t-moss:#3b5534;
+  --t-muted:#5e6b56;
+  --t-rust:#c04725;
+  --t-rust-deep:#a53c1f;
+  --t-amber:#86603b;
+  --t-radius:14px;
+  --t-radius-sm:9px;
+  --t-pill:999px;
+  --t-shadow:0 1px 0 rgba(34,54,42,.04),0 10px 28px -18px rgba(34,54,42,.22);
+  --t-shadow-lift:0 2px 0 rgba(34,54,42,.05),0 22px 44px -22px rgba(34,54,42,.34);
+  --t-ease:cubic-bezier(.2,.7,.2,1);
+  --t-focus:0 0 0 2px var(--t-card),0 0 0 4px #4f6b45;
+}
+
+/* Paper: a faint fibre texture under everything, plus balanced headings. */
+body{
+  background-color:var(--t-paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .2 0 0 0 0 .16 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:#f1d7c8;color:var(--t-ink)}
+#view :is(h1,h2,h3){text-wrap:balance}
+#view :is(p,li,dd){text-wrap:pretty}
+#view :is(.atlas-stats b,.atlas-preview-metrics b,.coverage-metrics b,.catalog-vendors b,.entry-stats strong){font-variant-numeric:tabular-nums lining-nums}
+html{scrollbar-color:#c3cfb4 transparent}
+
+/* One focus ring for every interactive element. */
+:is(a,button,select,input,summary,[tabindex]):focus-visible{outline:2px solid #4f6b45;outline-offset:2px}
+
+/* Header: one active state, one key style, quiet hover. */
+body .topbar{backdrop-filter:saturate(1.1) blur(10px);-webkit-backdrop-filter:saturate(1.1) blur(10px)}
+body .primary-nav a{transition:background-color .16s var(--t-ease),color .16s var(--t-ease)}
+body .primary-nav a:hover:not([aria-current=page]){background:#f1f0e8;color:var(--t-forest)}
+body .primary-nav a[aria-current=page],body .primary-nav a.active,body[data-page] .primary-nav a.active{background:#ecefe2;color:var(--t-ink);box-shadow:inset 0 -2px 0 var(--t-rust)}
+body .search-launch kbd{background:#e9ebe1;color:#4f5d52;border:1px solid #d6dacb;border-radius:4px;box-shadow:inset 0 -1px 0 #d6dacb;font-size:10px;padding:1px 5px}
+body .search-launch{transition:border-color .16s var(--t-ease),background-color .16s var(--t-ease)}
+body .search-launch:hover{border-color:#c9d3bb;background:#f4f3ec}
+body .brand-sub{font-size:10px;color:#56645a;letter-spacing:2.2px}
+
+/* Buttons: primary is rust, everything secondary shares one outlined style. */
+#view :is(.thread-primary,.atlas-primary,.start-path,.atlas-preview .primary,.open-domain){background:var(--t-rust);border-color:var(--t-rust);transition:background-color .16s var(--t-ease),transform .16s var(--t-ease),box-shadow .16s var(--t-ease)}
+#view :is(.thread-primary,.atlas-primary):hover{background:var(--t-rust-deep);box-shadow:0 10px 22px -12px rgba(165,60,31,.55);transform:translateY(-1px)}
+#view .hero-links .atlas-primary span{color:currentColor;opacity:.85}
+#view :is(.mind-toolbar,.reading-controls)>button,#view .source-button,#view .atlas-coverage>a{
+  background:var(--t-card);border:1px solid var(--t-line);border-radius:var(--t-pill);color:var(--t-forest);
+  box-shadow:0 1px 0 rgba(34,54,42,.03);transition:border-color .16s var(--t-ease),background-color .16s var(--t-ease),box-shadow .16s var(--t-ease)}
+#view :is(.mind-toolbar,.reading-controls)>button:hover,#view .source-button:hover,#view .atlas-coverage>a:hover{border-color:#b7c6a6;background:#f9faf3;box-shadow:var(--t-shadow)}
+#view :is(.mind-toolbar,.reading-controls)>button[aria-pressed=true]{background:#e8eddc;border-color:#b7c6a6;color:var(--t-ink)}
+
+/* Cards: the same radius, border, and lift wherever a card is a link. */
+#view :is(.atlas-path,.library-card,.scenario-card,.reference-grid>a,.community-source-grid>a,.recovery-links>a,.evidence-guide,.hacktricks-domain){border-radius:var(--t-radius)}
+#view :is(.atlas-path,.library-card,.scenario-card,.reference-grid>a,.community-source-grid>a,.recovery-links>a){transition:transform .22s var(--t-ease),box-shadow .22s var(--t-ease),border-color .22s var(--t-ease)}
+#view :is(.atlas-path,.library-card,.scenario-card,.reference-grid>a,.community-source-grid>a,.recovery-links>a):hover{transform:translateY(-2px);box-shadow:var(--t-shadow-lift);border-color:#c4d1b3}
+
+/* Remnants of the retired dark theme. */
+#atlas-legend i{background:#9fb08c}
+#view .atlas-path>div:first-child{color:var(--t-muted)}
+#view .atlas-path>div:first-child b{color:#846142}
+#view .depth-bar b,#view .depth-bar a.current b{background:#e8eddc;color:var(--t-forest);border:1px solid var(--t-line)}
+#view .depth-bar .depth-line{background:#c9d4b9}
+#view .story-progress-markers i{border-color:var(--t-card);background:#c3ccb4}
+#view .story-progress-markers i.is-complete{border-color:var(--t-card);background:#6f8f63}
+#view .path-card-basis{color:var(--t-muted)}
+
+/* Home stats: five tiles, serif-weight numerals, readable labels. */
+#view .atlas-hero{align-items:end}
+@media(min-width:1101px){#view .atlas-hero{grid-template-columns:minmax(0,1fr) minmax(0,600px)}#view .atlas-manifest{max-width:600px}}
+#view .atlas-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;border:1px solid var(--t-line);border-radius:var(--t-radius);overflow:hidden;background:var(--t-card);box-shadow:var(--t-shadow)}
+#view .atlas-stats a{position:relative;display:flex;flex-direction:column;gap:3px;padding:16px 14px 14px;background:transparent;border:0;border-left:1px solid var(--t-line-soft);text-decoration:none;transition:background-color .18s var(--t-ease)}
+#view .atlas-stats a:first-child{border-left:0}
+#view .atlas-stats a:hover{background:#f6f7ef}
+#view .atlas-stats i{width:18px;height:18px;margin-bottom:8px;color:#7d8f6c}
+#view .atlas-stats i svg{width:18px;height:18px}
+#view .atlas-stats b{font:500 30px/1 "Space Grotesk",var(--display,sans-serif);letter-spacing:-1px;color:var(--t-forest)}
+#view .atlas-stats span{margin-top:6px;font:10px/1.4 var(--mono,ui-monospace,monospace);letter-spacing:.9px;color:#4f5d47}
+#view .atlas-stats small{display:block;margin-top:2px;color:var(--t-muted);font:11px/1.45 "DM Sans",var(--sans,sans-serif);letter-spacing:0}
+#view .atlas-stats small em{font-style:normal;opacity:0;transition:opacity .18s var(--t-ease)}
+#view .atlas-stats a:hover small em{opacity:1}
+@media(max-width:1180px){#view .atlas-stats{grid-template-columns:repeat(3,minmax(0,1fr))}#view .atlas-stats a:nth-child(4){border-left:0}#view .atlas-stats a:nth-child(n+4){border-top:1px solid var(--t-line-soft)}#view .atlas-stats a:nth-child(5){grid-column:span 2}}
+@media(max-width:600px){#view .atlas-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#view .atlas-stats a{border-left:0;border-top:1px solid var(--t-line-soft)}#view .atlas-stats a:nth-child(2n){border-left:1px solid var(--t-line-soft)}#view .atlas-stats a:nth-child(-n+2){border-top:0}#view .atlas-stats a:last-child{grid-column:1/-1;border-left:0}}
+
+/* Coverage banner and footer. */
+#view .atlas-coverage{border-radius:var(--t-radius);box-shadow:var(--t-shadow)}
+#view .atlas-footer b{font-size:10px;letter-spacing:1.4px}
+
+/* Section headings: the numbered marker reads as a quiet index, not a badge. */
+#view .section-heading>span{font-variant-numeric:tabular-nums}
+
+/* Entrance: the opening hero settles in once, in reading order. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes trace-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #view .thread-intro>*{animation:trace-rise .62s var(--t-ease) both}
+  #view .thread-intro>*:nth-child(2){animation-delay:.06s}
+  #view .thread-intro>*:nth-child(3){animation-delay:.12s}
+  #view .thread-intro>*:nth-child(4){animation-delay:.18s}
+  #view .thread-intro>*:nth-child(5){animation-delay:.24s}
+  #view .thread-intro>*:nth-child(n+6){animation-delay:.3s}
+  #view .thread-art{animation:trace-rise .8s var(--t-ease) .12s both}
+}
+
+/* Second-pass details from the contrast and size audit. */
+#view .hero-links a span{color:currentColor;opacity:.7}
+#view .atlas-path>div:first-child b{color:#8a5f3b}
+#view .evidence-list i{border-color:#9fb08c}
+#view .thread-art-caption span{font-size:10px}
+#view .mind-node-kicker i{font-size:9px}#view .atlas-segment button.active small{color:#4a5a43}

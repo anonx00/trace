@@ -14,16 +14,16 @@ with sync_playwright() as pw:
     page.goto(URL, wait_until='networkidle')
 
     # The homepage credibility metrics remain visible, linked navigation—not
-    # decorative counters—and map to the four advertised collections.
+    # decorative counters—and map to the five advertised collections.
     metrics = page.locator('.atlas-stats a')
-    expect(metrics).to_have_count(4)
+    expect(metrics).to_have_count(5)
     assert metrics.evaluate_all("""links => links.every(link =>
       link.getAttribute('href')?.startsWith('#/') &&
       link.querySelector('b')?.textContent.trim() &&
       link.querySelector('span')?.textContent.trim()
     )"""), 'Homepage metrics must be complete internal links'
     assert metrics.evaluate_all("links => links.map(link => link.getAttribute('href'))") == [
-        '#/library', '#/paths', '#/sources', '#/sources'
+        '#/library', '#/paths', '#/sources', '#/sources', '#/sources'
     ]
     metrics.first.focus()
     expect(metrics.first).to_have_css('outline-style', 'solid')
@@ -113,10 +113,10 @@ with sync_playwright() as pw:
     assert page.locator('.atlas-domain-route').evaluate_all(
         "routes => routes.every(route => getComputedStyle(route).display !== 'none')"
     ), 'Mobile overview must render all eight domain connectors'
-    expect(page.locator('.atlas-stats a')).to_have_count(4)
+    expect(page.locator('.atlas-stats a')).to_have_count(5)
     assert page.locator('.atlas-stats a').evaluate_all(
         "links => links.every(link => link.getClientRects().length > 0)"
-    ), 'All four homepage metrics must remain visible on mobile'
+    ), 'All five homepage metrics must remain visible on mobile'
 
     page.set_viewport_size({'width': 1024, 'height': 1000})
     page.goto(URL, wait_until='networkidle')

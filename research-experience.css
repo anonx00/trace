@@ -16,7 +16,7 @@
 .reader-path-card { border-radius: 14px; background: linear-gradient(135deg,#211a2b 0%,#17131e 65%); }
 .reader-path-card h2 { font-size: 26px; letter-spacing: -.5px; }
 .reader-mini-chain { margin-top: 20px; padding-block: 16px; border-block: 1px solid var(--reader-line); }
-.reader-chain-index { font-size: 9px; color: #b1a0be; }
+.reader-chain-index { font-size: 10px; color: #b1a0be; }
 .reader-mini-chain li:not(:last-child):after { top: 40px; }
 .reader-mini-chain li:not(:last-child):before { top: 30px; }
 .reader-mini-chain strong { font-size: 12px; }
@@ -27,7 +27,7 @@
 .path-facts .is-mapped, .story-facts .is-mapped { color: #a3d7c4; }
 .path-card-span { background: #110e18; }
 .path-card-basis { padding-top: 14px; border-top: 1px solid var(--reader-line); }
-.path-card-basis>span { font-size: 9px; color: #baa4cd; }
+.path-card-basis>span { font-size: 10px; color: #baa4cd; }
 .scenario-grid.is-compact { grid-template-columns: 1fr; gap: 12px; }
 .is-compact .reader-path-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,.85fr); gap: 0 32px; padding: 22px 26px; }
 .is-compact .reader-path-card> :is(.scenario-card-top,.path-card-kicker,h2,p,.path-facts) { grid-column: 1; }
@@ -45,7 +45,7 @@
 .story-player-heading { background: linear-gradient(105deg,#272031,#18131f); }
 .story-stop { min-height: 225px; }
 .story-stop-label { margin-top: 14px; margin-bottom: 14px; }
-.story-stage-role { font-size: 9px; }
+.story-stage-role { font-size: 10px; }
 .story-stop.is-upcoming { opacity: 1; }
 .story-stop.is-upcoming .story-stage-number { color: #ac98bd; }
 .story-map-caption { line-height: 1.7; }

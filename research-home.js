@@ -8,6 +8,9 @@ import {profileFor} from './security-data.js';
 import {scenarios, scenariosForService} from './scenario-data.js';
 import {communityDetections, detectionsForService, detectionCoverage} from './community-detections.js';
 import {mountField} from './universe-field.js';
+import {cheatsheetsForService, cheatsheetCommandCount} from './cheatsheet-data.js';
+import {fieldCounters} from './field-counters.js';
+import {rulehoundState, onRulehoundUpdate} from './rulehound.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const coords = [[145,115],[435,115],[725,115],[1015,115],[145,430],[435,430],[725,430],[1015,430]];
@@ -18,6 +21,7 @@ const metricPaths={
   paths:'M4 18c3-8 5-11 9-11 3 0 4 3 7 3M4 18h.01M13 7h.01M20 10h.01',
   rules:'M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Zm-3 8 2 2 4-5',
   topics:'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6',
+  commands:'M4 5h16v14H4zM7 10l3 2-3 2M12 15h5',
 };
 const metricIcon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${metricPaths[name]}"/></svg>`;
 
@@ -37,11 +41,16 @@ export function mountResearchHome(root,{topicCount=0,openSearch,initialLesson}={
   function syncFlows(){cancelAnimationFrame(flowFrame);flowLast=null;if(!paused&&!storyMode&&!detail)flowFrame=requestAnimationFrame(animateFlows);}
   const abort=new AbortController(), on=(el,event,fn)=>el.addEventListener(event,fn,{signal:abort.signal});
   document.title='TRACE — Follow the thread. Understand AWS.';
+  const fieldCommandTotal=services.reduce((total,service)=>total+cheatsheetCommandCount(cheatsheetsForService(service.id).groups),0);
+  // Detection rules = reviewed rules + the daily Rulehound catalog; the catalog
+  // count fills in when generated/rulehound-aws.json loads.
+  const ruleStat=()=>{const state=rulehoundState(),catalog=state.phase==='ready'?state.rules.length:0;return {value:communityDetections.length+catalog,detail:catalog?`${communityDetections.length} reviewed · ${catalog} catalog`:`${communityDetections.length} reviewed`};};
   const headlineStats=[
-    {value:services.length,label:'Security nodes',detail:'Browse the index',href:'#/library',icon:'nodes'},
-    {value:scenarios.length.toString().padStart(2,'0'),label:'Research paths',detail:'Follow a sequence',href:'#/paths',icon:'paths'},
-    {value:communityDetections.length,label:'Community rules',detail:'Review provenance',href:'#/sources',icon:'rules'},
-    {value:topicCount,label:'AWS topics',detail:'Open source index',href:'#/sources',icon:'topics'},
+    {id:'nodes',value:services.length,label:'Security nodes',detail:'Browse the index',href:'#/library',icon:'nodes'},
+    {id:'paths',value:scenarios.length.toString().padStart(2,'0'),label:'Research paths',detail:'Follow a sequence',href:'#/paths',icon:'paths'},
+    {id:'rules',...ruleStat(),label:'Detection rules',href:'#/sources',icon:'rules'},
+    {id:'commands',value:fieldCommandTotal,label:'Field commands',detail:`${fieldCounters.length} AWS counters`,href:'#/sources',icon:'commands'},
+    {id:'topics',value:topicCount,label:'AWS topics',detail:'Open source index',href:'#/sources',icon:'topics'},
   ];
   root.innerHTML=`<section class="research-home">
     ${firstTraceMarkup()}
@@ -50,7 +59,7 @@ export function mountResearchHome(root,{topicCount=0,openSearch,initialLesson}={
       <h2>Choose a question.<br>Trace the connections.</h2>
       <p class="atlas-lede">Start with a domain, explore its services, or follow an incident sequence. Every documented connection has a source you can inspect.</p>
       <div class="hero-links"><button class="atlas-primary" id="atlas-find">Search the atlas <span>⌕</span></button><a href="#/paths">Follow an investigation <span>↗</span></a><a href="#/evidence">Evidence guides <span>↗</span></a></div></div>
-      <div class="atlas-manifest"><span>BUILT FOR THE CURIOUS DEFENDER</span><p>Understand the surface.<br>Follow the evidence.<br><strong>Make the next decision.</strong></p><div class="atlas-stats">${headlineStats.map(stat=>`<a href="${stat.href}" aria-label="${stat.value} ${stat.label}. ${stat.detail}."><i>${metricIcon(stat.icon)}</i><b>${stat.value}</b><span>${stat.label.toUpperCase()}</span><small>${stat.detail} <em>↗</em></small></a>`).join('')}</div></div>
+      <div class="atlas-manifest"><span>BUILT FOR THE CURIOUS DEFENDER</span><p>Understand the surface.<br>Follow the evidence.<br><strong>Make the next decision.</strong></p><div class="atlas-stats">${headlineStats.map(stat=>`<a href="${stat.href}" data-stat="${stat.id}" aria-label="${stat.value} ${stat.label}. ${stat.detail}."><i>${metricIcon(stat.icon)}</i><b>${stat.value}</b><span>${stat.label.toUpperCase()}</span><small>${stat.detail} <em>↗</em></small></a>`).join('')}</div></div>
     </header>
     <section class="atlas-workspace" id="explore-atlas" tabindex="-1" aria-label="Interactive security atlas">
       <div class="atlas-toolbar"><div class="atlas-map-heading"><span class="atlas-cross">✳</span><div><h2>Inside the AWS atlas</h2><p id="atlas-map-context">Choose a domain to understand its services and security questions.</p></div></div>
@@ -70,12 +79,24 @@ export function mountResearchHome(root,{topicCount=0,openSearch,initialLesson}={
       </div>
     </section>
     <section class="atlas-reading" aria-label="Guided research"><div class="atlas-reading-heading"><div><p class="atlas-eyebrow">A PLACE TO START</p><h2>Follow a question.<br>Find the connections.</h2></div><a href="#/paths">All research paths <span>↗</span></a></div><div class="atlas-paths">${scenarios.slice(0,3).map((s,i)=>`<a class="atlas-path" href="#/scenario/${s.id}"><div><span>FIELD NOTE / 0${i+1}</span><b>↗</b></div><h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p><div class="atlas-path-services">${s.services.slice(0,5).map(id=>`<span style="--node:${domainFor(id).color}">${esc(serviceById(id).short)}</span>`).join('<i>→</i>')}</div><small>${s.services.length} services · ${detectionCoverage(s.services).length} reviewed rules</small></a>`).join('')}</div></section>
-    <footer class="atlas-footer"><span>TRACE. <b>INDEPENDENT SECURITY RESEARCH</b></span><a href="#/sources">AWS documentation + sourced community detections ↗</a></footer>
+    <footer class="atlas-footer"><span>TRACE. <b>INDEPENDENT SECURITY RESEARCH</b></span><a href="#/sources">AWS documentation · reviewed and catalog detections · field commands ↗</a></footer>
   </section>`;
   const coverage=document.createElement('section');coverage.className='atlas-coverage';coverage.setAttribute('aria-label','Research coverage');
   const mappedServices=services.filter(service=>detectionsForService(service.id).length).length;
-  coverage.innerHTML=`<div><h2>The gaps are part of the map.</h2><p>${mappedServices} of ${services.length} services have reviewed rule mappings. Explore documentation, research paths, and missing mappings across every domain.</p></div><a href="#/coverage">Explore coverage <span aria-hidden="true">↗</span></a>`;
+  const catalogSentence=()=>{const state=rulehoundState();return state.phase==='ready'?` The daily detection catalog reaches ${state.byService.size}.`:'';};
+  coverage.innerHTML=`<div><h2>The gaps are part of the map.</h2><p>${mappedServices} of ${services.length} services have reviewed rule mappings.<span data-catalog-reach>${catalogSentence()}</span> Explore documentation, research paths, and missing mappings across every domain.</p></div><a href="#/coverage">Explore coverage <span aria-hidden="true">↗</span></a>`;
   root.querySelector('.atlas-workspace').after(coverage);
+  const syncCatalogStats=()=>{
+    const link=root.querySelector('[data-stat="rules"]');
+    if(!link?.isConnected)return;
+    const stat=ruleStat();
+    link.querySelector('b').textContent=stat.value;
+    link.querySelector('small').firstChild.textContent=`${stat.detail} `;
+    link.setAttribute('aria-label',`${stat.value} Detection rules. ${stat.detail}.`);
+    const reach=root.querySelector('[data-catalog-reach]');if(reach)reach.textContent=catalogSentence();
+  };
+  const stopCatalogSync=onRulehoundUpdate(syncCatalogStats);
+  abort.signal.addEventListener('abort',stopCatalogSync);
   const page=root.querySelector('.research-home'),stage=page.querySelector('.atlas-stage'),svg=page.querySelector('.atlas-graph'),preview=page.querySelector('.atlas-preview');
   const field=mountField(stage,paused);
   function showPreview(domain,service=null) {
