@@ -198,8 +198,14 @@ export const researchSources = {
     url: 'https://rayrt.gitlab.io/posts/AWS-Pentest-Cheatsheet/',
     kind: 'FIELD CHEATSHEET'
   },
+  hacktricksAwsMethodology: {
+    label: 'AWS pentesting methodology, whoami commands, and recon, privesc, and audit tool catalog; condensed on the Sources page',
+    publisher: 'HackTricks Cloud / AWS Pentesting',
+    url: 'https://github.com/HackTricks-wiki/hacktricks-cloud/blob/2191a33356076d0232462d44a0556d8ccf4f18f5/src/pentesting-cloud/aws-security/README.md',
+    kind: 'FIELD METHODOLOGY'
+  },
   pentestBookAws: {
-    label: 'IMDS, S3, IAM, EBS, EC2, Lambda, RDS, ECR, Cognito, and Systems Manager sections; unlicensed upstream, linked but not copied',
+    label: 'IMDS, S3, IAM, EBS, EC2, Lambda, RDS, ECR, and Systems Manager commands; copied onto service pages with attribution, prose linked',
     publisher: 'Pentest Book / six2dez',
     url: 'https://github.com/six2dez/pentest-book/blob/fef2fe741876d7bd6552f93ca10998fbfa7070c7/enumeration/cloud/aws.md',
     kind: 'FIELD CHEATSHEET'
