@@ -1,0 +1,77 @@
+name: Refresh Rulehound AWS detections
+
+# Rulehound syncs its public detection catalog around 09:00 UTC. This job reads
+# every tab, keeps the AWS rules, and publishes only when that set changes.
+on:
+  schedule:
+    - cron: '30 9 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/import_rulehound.py
+      - scripts/test_import_rulehound.py
+      - scripts/check_rulehound.mjs
+      - .github/workflows/refresh-rulehound.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trace-rulehound
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Fetch, validate, and publish changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # push the refreshed snapshot to main
+      actions: write  # start the Pages deploy; pushes made with GITHUB_TOKEN do not trigger workflows
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Test the importer
+        run: python scripts/test_import_rulehound.py
+
+      - name: Fetch the catalog and rebuild the AWS snapshot
+        run: python scripts/import_rulehound.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate the snapshot the site will load
+        run: node scripts/check_rulehound.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish when the AWS rule set changed
+        id: publish
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet -- generated/rulehound-aws.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          count="$(node -e "console.log(JSON.parse(require('fs').readFileSync('generated/rulehound-aws.json','utf8')).rules.length)")"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git add generated/rulehound-aws.json
+          git commit -m "Refresh Rulehound AWS detections (${count} rules)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the refreshed site
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main --repo "${{ github.repository }}"
