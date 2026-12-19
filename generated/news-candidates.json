@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "publication": "review-only",
-  "generatedAt": "2026-09-12T07:50:48Z",
-  "snapshotExpiresAt": "2026-09-26T07:50:48Z",
+  "generatedAt": "2026-12-19T10:46:58Z",
+  "snapshotExpiresAt": "2027-01-02T10:46:58Z",
   "policy": {
     "maxItemsPerService": 3,
     "staleAfterDays": 14,
@@ -12,374 +12,31 @@
   },
   "items": [
     {
-      "id": "news-aws-whats-new-c242ee7e65d13a",
-      "title": "Amazon ECS expands IAM condition key support for RunTask and StartTask APIs",
-      "summary": "Amazon Elastic Container Service (Amazon ECS) now supports the IAM condition keys for CPU and memory resources on the RunTask and StartTask APIs. Administrators can use these keys to enforce consistent CPU and memory limits across all methods of launching ECS tasks. This helps organizations prevent unexpected cost overruns and keep workloads aligned with their resource policies. Previously, the ecs:task-cpu and…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "policy-change",
-      "services": [
-        "ecs"
-      ],
-      "mapping": [
-        {
-          "service": "ecs",
-          "method": "title-exact",
-          "term": "Amazon ECS",
-          "basis": "Exact title phrase: Amazon ECS"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon ECS. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-10T16:52:00Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-10T16:52:00Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-update",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-ecs-expands-condition-key-support/",
-        "feedLabel": "AWS What's New",
-        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-security-bulletins-2026-099-aws",
-      "title": "CVE-2026-85781 - Unverified access point ownership in Amazon EFS CSI Driver",
-      "summary": "Bulletin ID: 2026-099-AWS Scope: AWS Content Type: Important (requires attention) Publication Date: 09/04/2026 11:45 AM PDT Description: The Amazon EFS CSI Driver is an open-source Kubernetes Container Storage Interface (CSI) driver that lets Kubernetes workloads use Amazon EFS file systems. We identified CVE-2026-85781, an issue in the driver's volume-deletion logic. When the controller is configured with the…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "vulnerability",
-      "services": [
-        "efs"
-      ],
-      "mapping": [
-        {
-          "service": "efs",
-          "method": "title-exact",
-          "term": "Amazon EFS",
-          "basis": "Exact title phrase: Amazon EFS"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon EFS. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-09T21:30:11Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-24T21:30:11Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-bulletin",
-        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-099-aws/",
-        "feedLabel": "AWS Security Bulletins",
-        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-security-bulletins-2026-097-aws",
-      "title": "CVE-2026-85654 - Code injection in the CDK generator in Amazon awslabs.dynamodb-mcp-server",
-      "summary": "Bulletin ID: 2026-097-AWS Scope: AWS Content Type: Important (requires attention) Publication Date: 09/04/2026 10:00 AM PDT Description: Amazon awslabs.dynamodb-mcp-server is an open-source Model Context Protocol (MCP) server that enables AI coding assistants to interact with Amazon DynamoDB, including table design, data modeling, and CDK infrastructure generation. We identified CVE-2026-85654, an improper…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "vulnerability",
-      "services": [
-        "dynamodb"
-      ],
-      "mapping": [
-        {
-          "service": "dynamodb",
-          "method": "component-exact",
-          "term": "Amazon DynamoDB",
-          "basis": "Exact summary phrase: Amazon DynamoDB"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Amazon DynamoDB. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-09T21:30:11Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-24T21:30:11Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-bulletin",
-        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-097-aws/",
-        "feedLabel": "AWS Security Bulletins",
-        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-security-bulletins-2026-091-aws",
-      "title": "CVE-2026-81849 - Path traversal in the aws:downloadContent plugin in amazon-ssm-agent",
-      "summary": "Bulletin ID: 2026-091-AWS Scope: AWS Content Type: Important (requires attention) Publication Date: 08/28/2026 11:00 AM PDT Description: AWS Systems Manager Agent (amazon-ssm-agent) is Amazon software that runs on Amazon Elastic Compute Cloud (Amazon EC2) instances, edge devices, on-premises servers, and virtual machines (VMs). Amazon-ssm-agent makes it possible for Systems Manager to update, manage, and configure…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "vulnerability",
-      "services": [
-        "systemsmanager",
-        "ec2"
-      ],
-      "mapping": [
-        {
-          "service": "systemsmanager",
-          "method": "component-exact",
-          "term": "AWS Systems Manager",
-          "basis": "Exact summary phrase: AWS Systems Manager"
-        },
-        {
-          "service": "ec2",
-          "method": "component-exact",
-          "term": "Amazon EC2",
-          "basis": "Exact summary phrase: Amazon EC2"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: AWS Systems Manager; Exact summary phrase: Amazon EC2. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-09T21:30:11Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-24T21:30:11Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-bulletin",
-        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-091-aws/",
-        "feedLabel": "AWS Security Bulletins",
-        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-security-bulletins-2026-087-aws",
-      "title": "CVE-2026-77810 - Issue with Athena Federated Query Neptune Connector",
-      "summary": "Bulletin ID: 2026-087-AWS Scope: AWS Content Type: Important (requires attention) Publication Date: 08/21/2026 12:30 PM PDT Description: Amazon Athena is a serverless, interactive query service that lets you analyze data directly in Amazon S3 using standard SQL. Athena Query Federation is a feature that allows you to connect to data sources outside of Amazon S3 like DynamoDB, Azure Synapse, and custom connectors…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "vulnerability",
-      "services": [
-        "athena",
-        "s3"
-      ],
-      "mapping": [
-        {
-          "service": "athena",
-          "method": "component-exact",
-          "term": "Amazon Athena",
-          "basis": "Exact summary phrase: Amazon Athena"
-        },
-        {
-          "service": "s3",
-          "method": "component-exact",
-          "term": "Amazon S3",
-          "basis": "Exact summary phrase: Amazon S3"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Amazon Athena; Exact summary phrase: Amazon S3. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-09T21:30:11Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-24T21:30:11Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-bulletin",
-        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-087-aws/",
-        "feedLabel": "AWS Security Bulletins",
-        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-security-bulletins-2026-084-aws",
-      "title": "CVE-2026-75910 - Issue with Athena Federated Query Clickhouse Connector",
-      "summary": "Bulletin ID: 2026-084-AWS Scope: AWS Content Type: Important (requires attention) Publication Date: 08/20/2026 13:00 PM PDT Description: Amazon Athena is a serverless, interactive query service that lets you analyze data directly in Amazon S3 using standard SQL. Athena Query Federation is a feature that allows you to connect to data sources outside of Amazon S3 like DynamoDB, Azure Synapse, and custom connectors…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "vulnerability",
-      "services": [
-        "athena",
-        "s3"
-      ],
-      "mapping": [
-        {
-          "service": "athena",
-          "method": "component-exact",
-          "term": "Amazon Athena",
-          "basis": "Exact summary phrase: Amazon Athena"
-        },
-        {
-          "service": "s3",
-          "method": "component-exact",
-          "term": "Amazon S3",
-          "basis": "Exact summary phrase: Amazon S3"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Amazon Athena; Exact summary phrase: Amazon S3. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-09T21:30:11Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-24T21:30:11Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-bulletin",
-        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-084-aws/",
-        "feedLabel": "AWS Security Bulletins",
-        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-security-bulletins-2026-082-aws",
-      "title": "CVE-2026-75897 - Uncontrolled resource consumption in OpenSearch Dashboards capabilities route",
-      "summary": "Bulletin ID: 2026-082-AWS Scope: AWS Content Type: Important (requires attention) Publication Date: 08/18/2026 10:00 AM PDT Description: OpenSearch Dashboards is the open-source visualization and management UI for OpenSearch, and ships as part of Amazon OpenSearch Service. We identified CVE-2026-75897, an improper input validation in the capabilities route handler in OpenSearch Dashboards. The handler does not…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "vulnerability",
-      "services": [
-        "opensearch"
-      ],
-      "mapping": [
-        {
-          "service": "opensearch",
-          "method": "component-exact",
-          "term": "Amazon OpenSearch Service",
-          "basis": "Exact summary phrase: Amazon OpenSearch Service"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Amazon OpenSearch Service. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-09T21:30:11Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-24T21:30:11Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-bulletin",
-        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-082-aws/",
-        "feedLabel": "AWS Security Bulletins",
-        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-guardduty-doc-history-29ab75da3f7e77",
-      "title": "Updated GuardDuty service-linked role (SLR)",
-      "summary": "GuardDuty has updated the service-linked role (SLR) to include the vpc-lattice:CreateServiceNetworkVpcAssociation and vpc-lattice:AssociateViaAWSService permissions. These permissions allow GuardDuty to use Amazon VPC Lattice actions to enable connectivity for the Runtime Monitoring agent. For more information, see Service-linked role permissions for GuardDuty .",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "policy-change",
-      "services": [
-        "guardduty",
-        "vpc"
-      ],
-      "mapping": [
-        {
-          "service": "guardduty",
-          "method": "fixed-source",
-          "term": "Amazon GuardDuty documentation history",
-          "basis": "Source feed is scoped to guardduty"
-        },
-        {
-          "service": "vpc",
-          "method": "component-exact",
-          "term": "VPC Lattice",
-          "basis": "Exact summary phrase: VPC Lattice"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Source feed is scoped to guardduty; Exact summary phrase: VPC Lattice. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-09T19:00:00Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-24T19:00:00Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-doc-update",
-        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/doc-history.html",
-        "feedLabel": "Amazon GuardDuty documentation history",
-        "feedUrl": "https://docs.aws.amazon.com/guardduty/latest/ug/amazon-guardduty-doc-history.rss"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-whats-new-1104a7d9dbd696",
-      "title": "Amazon EBS Volume Clones now supports copying volumes across accounts",
-      "summary": "Amazon Elastic Block Store (Amazon EBS) Volume Clones now supports copying EBS volumes across AWS accounts with re-encryption. You can copy EBS volumes to any AWS account, re-encrypting with an AWS Key Management Service (AWS KMS) key in the target account. This enables organizations that separate production and development workloads into different accounts to copy data across those account boundaries. With…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "service-change",
-      "services": [
-        "kms"
-      ],
-      "mapping": [
-        {
-          "service": "kms",
-          "method": "component-exact",
-          "term": "AWS Key Management Service",
-          "basis": "Exact summary phrase: AWS Key Management Service"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: AWS Key Management Service. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-09T10:00:00Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-09T10:00:00Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-update",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/ebs-volume-clones-cross-account-copy/",
-        "feedLabel": "AWS What's New",
-        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-whats-new-990efefa846957",
-      "title": "Amazon GuardDuty adds optional threat detection rules",
-      "summary": "Amazon GuardDuty now offers Custom Detection Rules, a library of 35 prebuilt, opt-in rules for CloudTrail management events that let you extend threat detection coverage to match your environment. Custom Detection Rules produces 26 unique finding types mapped to 10 MITRE ATT&CK® tactics, without the heavy lifting of log ingestion, normalization, or storage. Some threat techniques, such as sharing an AMI externally…",
+      "id": "news-aws-whats-new-b443418c39758b",
+      "title": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
+      "summary": "AWS Control Tower Account Factory for Terraform (AFT) is now available in the AWS European Sovereign Cloud. AFT is an AWS solution that automates account provisioning and customization in AWS Control Tower environments using Terraform. Version 1.25.0 adds two capabilities to the organizations vending method, where AFT creates accounts through AWS Organizations. First, AFT can create a VPC in each new account using…",
       "whyItMatters": "",
       "checks": [],
       "category": "detection-change",
       "services": [
-        "guardduty"
+        "organizations"
       ],
       "mapping": [
         {
-          "service": "guardduty",
-          "method": "title-exact",
-          "term": "Amazon GuardDuty",
-          "basis": "Exact title phrase: Amazon GuardDuty"
+          "service": "organizations",
+          "method": "component-exact",
+          "term": "AWS Organizations",
+          "basis": "Exact summary phrase: AWS Organizations"
         }
       ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon GuardDuty. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-04T17:01:00Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-04T17:01:00Z",
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: AWS Organizations. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-18T22:43:00Z",
+      "retrievedAt": "2026-12-19T10:46:58Z",
+      "expiresAt": "2027-01-17T22:43:00Z",
       "source": {
         "publisher": "AWS",
         "kind": "official-update",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/guardduty-optional-detection-rules/",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/",
         "feedLabel": "AWS What's New",
         "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
       },
@@ -390,82 +47,180 @@
       }
     },
     {
-      "id": "news-aws-security-blog-717287dfd64030",
-      "title": "Incident response guide for AWS CloudTrail investigations – Part 2",
-      "summary": "In Part 1 of this guide, we examined two common incident scenarios: cross-account Amazon Simple Storage Service (Amazon S3) data deletion with ransomware implications, and cryptocurrency mining deployed through AWS CloudFormation using exposed AWS Management Console credentials. We also introduced key incident response terminology and investigative frameworks for analyzing AWS CloudTrail events. In this second […]…",
+      "id": "news-aws-security-bulletins-2026-234-aws",
+      "title": "Issue with AWS Lambda Deploy GitHub Action - Credential disclosure issues in deployment package creation (CVE-2026-155687, CVE-2026-155688)",
+      "summary": "Bulletin ID: 2026-234-AWS Publication Date: 12/18/2026 12:00 PM PST Description: We are aware of CVE-2026-155687, an issue in the code artifact packaging in the AWS Lambda Deploy GitHub Action before 1.2.0. This issue might allow an actor who can add files to the artifact directory to obtain the deployment role's temporary AWS credentials via a symbolic link that points outside that directory. We are aware of…",
       "whyItMatters": "",
       "checks": [],
-      "category": "service-change",
+      "category": "vulnerability",
       "services": [
-        "cloudtrail",
-        "s3",
-        "cloudformation"
+        "lambda",
+        "sts"
       ],
       "mapping": [
         {
-          "service": "cloudtrail",
+          "service": "lambda",
           "method": "title-exact",
-          "term": "AWS CloudTrail",
-          "basis": "Exact title phrase: AWS CloudTrail"
+          "term": "AWS Lambda",
+          "basis": "Exact title phrase: AWS Lambda"
         },
+        {
+          "service": "sts",
+          "method": "component-exact",
+          "term": "temporary AWS credentials",
+          "basis": "Exact summary phrase: temporary AWS credentials"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS Lambda; Exact summary phrase: temporary AWS credentials. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-18T22:21:48Z",
+      "retrievedAt": "2026-12-19T10:46:58Z",
+      "expiresAt": "2027-02-01T22:21:48Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-234-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-3cd1015752dab9",
+      "title": "Amazon RDS for Oracle now supports the December 2026 Monthly Recommended Patch",
+      "summary": "Amazon Relational Database Service (Amazon RDS) for Oracle now supports the December 2026 Monthly Recommended Patch (MRP) for Oracle Database version 19c and 26ai. The December 2026 MRP is applied on top of the October 2026 Release Update (RU) and includes the Oracle December Critical Security Patch Update (CSPU) . The December 2026 MRP addresses CVE-2026-127506, CVE-2026-127507, and CVE-2026-127508, and is…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "rds"
+      ],
+      "mapping": [
+        {
+          "service": "rds",
+          "method": "title-exact",
+          "term": "Amazon RDS",
+          "basis": "Exact title phrase: Amazon RDS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon RDS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-18T04:15:00Z",
+      "retrievedAt": "2026-12-19T10:46:58Z",
+      "expiresAt": "2027-01-17T04:15:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/rds-oracle-december-2026-mrp/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-226-aws",
+      "title": "Issue with AWS CDK - OS command injection issues in Go and Python Lambda function bundling (CVE-2026-151627, CVE-2026-151628)",
+      "summary": "Bulletin ID: 2026-226-AWS Publication Date: 12/17/2026 08:30 AM PST Description: We are aware of CVE-2026-151627 an issue in the GoFunction construct of the AWS CDK @aws-cdk/aws-lambda-go-alpha module. Before version 2.269.0-alpha.0, an actor who can influence construct property values might be able to run arbitrary commands on the host running the CDK toolchain. We are aware of CVE-2026-151628, an issue in the…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "lambda"
+      ],
+      "mapping": [
+        {
+          "service": "lambda",
+          "method": "title-exact",
+          "term": "Lambda function",
+          "basis": "Exact title phrase: Lambda function"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Lambda function. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-17T22:41:55Z",
+      "retrievedAt": "2026-12-18T11:20:01Z",
+      "expiresAt": "2027-01-31T22:41:55Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-226-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-225-aws",
+      "title": "Issue with Amazon RDS for Oracle - Oracle Database December 2026 Critical Security Patch Update (CVE-2026-127507, CVE-2026-127506, CVE-2026-127508)",
+      "summary": "Bulletin ID: 2026-225-AWS Publication Date: 12/17/2026 08:20 AM PST Description: Oracle's December 2026 Critical Security Patch Update addresses three issues that apply to Amazon RDS for Oracle. Some fixed engine versions are already available, and the rest will be released soon. We recommend upgrading to the latest available engine version. Refer to the article for the most up-to-date and complete information.",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "rds"
+      ],
+      "mapping": [
+        {
+          "service": "rds",
+          "method": "title-exact",
+          "term": "Amazon RDS",
+          "basis": "Exact title phrase: Amazon RDS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon RDS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-17T22:41:44Z",
+      "retrievedAt": "2026-12-18T11:20:01Z",
+      "expiresAt": "2027-01-31T22:41:44Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-225-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-228-aws",
+      "title": "CVE-2026-149929 - Unverified ownership of the default S3 bucket in the SageMaker Python SDK",
+      "summary": "Bulletin ID: 2026-228-AWS Publication Date: 12/17/2026 11:30 AM PST Description: We identified CVE-2026-149929, an issue in the training and AI Registry workflows of the SageMaker Python SDK. The SDK derived a predictable default Amazon S3 bucket name and used that bucket without verifying that the caller's account owns it. A remote actor who creates that bucket before the customer first uses it in a region could…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "s3"
+      ],
+      "mapping": [
         {
           "service": "s3",
-          "method": "component-exact",
-          "term": "Amazon S3",
-          "basis": "Exact summary phrase: Amazon S3"
-        },
-        {
-          "service": "cloudformation",
-          "method": "component-exact",
-          "term": "AWS CloudFormation",
-          "basis": "Exact summary phrase: AWS CloudFormation"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS CloudTrail; Exact summary phrase: Amazon S3; Exact summary phrase: AWS CloudFormation. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-03T21:15:53Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-18T21:15:53Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-research",
-        "url": "https://aws.amazon.com/blogs/security/incident-response-guide-for-aws-cloudtrail-investigations-part-2/",
-        "feedLabel": "AWS Security Blog",
-        "feedUrl": "https://aws.amazon.com/blogs/security/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-security-blog-04e5ef26dd5b03",
-      "title": "Managing identity source transition for AWS IAM Identity Center",
-      "summary": "September 2, 2026: This post was republished to include Active Directory migration strategies and automation for permission sets. AWS IAM Identity Center manages user access to Amazon Web Services (AWS) resources, including both AWS accounts and applications. You can use IAM Identity Center to create and manage user identities within the Identity Center identity store […] September 2, 2026 : This post was…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "policy-change",
-      "services": [
-        "identity-center"
-      ],
-      "mapping": [
-        {
-          "service": "identity-center",
           "method": "title-exact",
-          "term": "AWS IAM Identity Center",
-          "basis": "Exact title phrase: AWS IAM Identity Center"
+          "term": "S3 bucket",
+          "basis": "Exact title phrase: S3 bucket"
         }
       ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS IAM Identity Center. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-02T20:36:31Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-17T20:36:31Z",
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: S3 bucket. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-17T19:55:24Z",
+      "retrievedAt": "2026-12-18T11:20:01Z",
+      "expiresAt": "2027-01-31T19:55:24Z",
       "source": {
         "publisher": "AWS",
-        "kind": "official-research",
-        "url": "https://aws.amazon.com/blogs/security/managing-identity-source-transition-for-aws-iam-identity-center/",
-        "feedLabel": "AWS Security Blog",
-        "feedUrl": "https://aws.amazon.com/blogs/security/feed/"
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-228-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
       },
       "references": [],
       "review": {
@@ -474,16 +229,14 @@
       }
     },
     {
-      "id": "news-eks-doc-history-86f3ff5bdcef5a",
+      "id": "news-eks-doc-history-64dcb56769cdef",
       "title": "AWS managed policy updates",
-      "summary": "Added wafv2:ListWebACLs permission in AmazonEKSLoadBalancingPolicy to allow Amazon EKS Auto Mode Controller to list AWS WAF Web ACLs when reconciling Application Load Balancer associations. Added gateway.eks.amazonaws.com.alb/stack , gateway.eks.amazonaws.com.alb/resource , gateway.eks.amazonaws.com.nlb/stack , and gateway.eks.amazonaws.com.nlb/resource tag keys to the resource-tagging allowlist in…",
+      "summary": "The AWS managed policies AmazonEBSCSIDriverPolicy , AmazonEBSCSIDriverPolicyV2 , and AmazonEBSCSIDriverEKSClusterScopedPolicy now include permissions for Multi-AZ volumes in Amazon Elastic Block Store (Amazon EBS). The Amazon EBS Container Storage Interface (CSI) driver uses network latency data to select a standby Availability Zone. The driver can also fail over a volume before it attaches the volume to a node in…",
       "whyItMatters": "",
       "checks": [],
       "category": "policy-change",
       "services": [
-        "eks",
-        "waf",
-        "elb"
+        "eks"
       ],
       "mapping": [
         {
@@ -491,24 +244,12 @@
           "method": "fixed-source",
           "term": "Amazon EKS documentation history",
           "basis": "Source feed is scoped to eks"
-        },
-        {
-          "service": "waf",
-          "method": "component-exact",
-          "term": "AWS WAF",
-          "basis": "Exact summary phrase: AWS WAF"
-        },
-        {
-          "service": "elb",
-          "method": "component-exact",
-          "term": "Application Load Balancer",
-          "basis": "Exact summary phrase: Application Load Balancer"
         }
       ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Source feed is scoped to eks; Exact summary phrase: AWS WAF; Exact summary phrase: Application Load Balancer. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-02T19:00:00Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-17T19:00:00Z",
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Source feed is scoped to eks. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-17T19:00:00Z",
+      "retrievedAt": "2026-12-18T11:20:01Z",
+      "expiresAt": "2027-01-31T19:00:00Z",
       "source": {
         "publisher": "AWS",
         "kind": "official-doc-update",
@@ -523,16 +264,1086 @@
       }
     },
     {
-      "id": "news-aws-whats-new-33f5df30ef4e4e",
-      "title": "AWS Config now supports 60 new resource types",
-      "summary": "AWS Config now supports 60 additional AWS resource types across key services including Amazon Bedrock, Amazon EC2, Amazon SageMaker, and AWS Organizations. This expansion provides greater coverage over your AWS environment, enabling you to more effectively discover, assess, audit, and remediate an even broader range of resources. With this launch, if you have enabled recording for all resource types, then AWS…",
+      "id": "news-aws-whats-new-6eda4901ce8081",
+      "title": "Amazon CloudWatch now supports AWS Config configuration items",
+      "summary": "Amazon CloudWatch now supports ingestion of AWS Config configuration items (CIs), so you can analyze changes to AWS resource configurations alongside operational telemetry in CloudWatch and Amazon CloudWatch Omni . AWS Config records a CI each time a resource changes, giving security, compliance, and operations teams a complete history of how resources are configured. AWS Config delivers CIs to a CloudWatch Logs…",
       "whyItMatters": "",
       "checks": [],
       "category": "service-change",
       "services": [
-        "config",
-        "ec2",
+        "cloudwatch",
+        "config"
+      ],
+      "mapping": [
+        {
+          "service": "cloudwatch",
+          "method": "title-exact",
+          "term": "Amazon CloudWatch",
+          "basis": "Exact title phrase: Amazon CloudWatch"
+        },
+        {
+          "service": "config",
+          "method": "title-exact",
+          "term": "AWS Config",
+          "basis": "Exact title phrase: AWS Config"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon CloudWatch; Exact title phrase: AWS Config. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-17T18:00:00Z",
+      "retrievedAt": "2026-12-18T11:20:01Z",
+      "expiresAt": "2027-01-16T18:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-aws-config-items/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-941fc1fdf9e27e",
+      "title": "Amazon S3 server access logs now support field selection through Amazon CloudWatch",
+      "summary": "Amazon S3 server access logs delivered through Amazon CloudWatch Logs let you choose which logging fields to include. Leave out the fields you don't need to reduce the size of your logs and the cost of storing and ingesting them. Keep only the details that matter for security, auditing, or cost analysis. Field selection for S3 server access logs through Amazon CloudWatch is rolling out to all AWS Regions over the…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "s3",
+        "cloudwatch"
+      ],
+      "mapping": [
+        {
+          "service": "s3",
+          "method": "title-exact",
+          "term": "Amazon S3",
+          "basis": "Exact title phrase: Amazon S3"
+        },
+        {
+          "service": "cloudwatch",
+          "method": "title-exact",
+          "term": "Amazon CloudWatch",
+          "basis": "Exact title phrase: Amazon CloudWatch"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon S3; Exact title phrase: Amazon CloudWatch. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-17T17:00:00Z",
+      "retrievedAt": "2026-12-18T11:20:01Z",
+      "expiresAt": "2027-01-16T17:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-34b4a6ddc3c6d5",
+      "title": "AWS Lambda now supports layers with tag-based access control for all layer versions",
+      "summary": "AWS Lambda now supports layers as an AWS resource. A layer is the parent of its layer versions. Platform and security teams can create, view, update, and delete a layer, tag the layer, and use IAM policies, including attribute-based access control (ABAC), to manage permissions for the layer and its layer versions. Previously, layer versions existed as standalone resources in a shared namespace, and you had to…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "lambda"
+      ],
+      "mapping": [
+        {
+          "service": "lambda",
+          "method": "title-exact",
+          "term": "AWS Lambda",
+          "basis": "Exact title phrase: AWS Lambda"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS Lambda. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-17T08:00:00Z",
+      "retrievedAt": "2026-12-18T11:20:01Z",
+      "expiresAt": "2027-01-16T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-lambda-layers-resource-tags-abac/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-organizations-doc-history-4e85e251caf714",
+      "title": "Added AWS Greenlight for Agents to AI services opt-out policy",
+      "summary": "Added AWS Greenlight for Agents to the list of AWS services supported by the AI services opt-out policy.",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
         "organizations"
+      ],
+      "mapping": [
+        {
+          "service": "organizations",
+          "method": "fixed-source",
+          "term": "AWS Organizations release notes",
+          "basis": "Source feed is scoped to organizations"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Source feed is scoped to organizations. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-16T19:00:00Z",
+      "retrievedAt": "2026-12-17T11:41:28Z",
+      "expiresAt": "2027-01-30T19:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-doc-update",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out_all.html",
+        "feedLabel": "AWS Organizations release notes",
+        "feedUrl": "https://docs.aws.amazon.com/organizations/latest/userguide/aws-organizations-release-notes.rss"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-11c35476095bf5",
+      "title": "Amazon RDS for MariaDB supports MariaDB minor version 10.11.20, 11.4.14, 11.8.10, and 12.3.4",
+      "summary": "Starting today, Amazon Relational Database Service (Amazon RDS) for MariaDB supports MariaDB minor version 10.11.20, 11.4.14, 11.8.10, and 12.3.4, the latest minor released by community MariaDB. We recommend upgrading to the newer minor versions to accept fixes for Common Vulnerabilities and Exposures (CVEs) in prior versions of MariaDB and to benefit from bug fixes, and performance improvements added by the…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "rds"
+      ],
+      "mapping": [
+        {
+          "service": "rds",
+          "method": "title-exact",
+          "term": "Amazon RDS",
+          "basis": "Exact title phrase: Amazon RDS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon RDS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-16T17:00:00Z",
+      "retrievedAt": "2026-12-17T11:41:28Z",
+      "expiresAt": "2027-01-15T17:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-mariadb-community-versions/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-9a8e99c9308e20",
+      "title": "Amazon RDS simplifies encryption changes and cross-account snapshot restores",
+      "summary": "Amazon RDS now supports encrypting an unencrypted DB instance, or changing the AWS KMS key of an encrypted one, when you restore from a DB snapshot, restore to a point in time, or create a read replica. Separately, you can now restore a DB instance directly from an encrypted DB snapshot that another AWS account shared with you. Previously, you could turn on storage encryption only when you created a DB instance, so…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "rds",
+        "kms"
+      ],
+      "mapping": [
+        {
+          "service": "rds",
+          "method": "title-exact",
+          "term": "Amazon RDS",
+          "basis": "Exact title phrase: Amazon RDS"
+        },
+        {
+          "service": "kms",
+          "method": "component-exact",
+          "term": "AWS KMS",
+          "basis": "Exact summary phrase: AWS KMS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon RDS; Exact summary phrase: AWS KMS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-16T16:30:00Z",
+      "retrievedAt": "2026-12-17T11:41:28Z",
+      "expiresAt": "2027-01-15T16:30:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-simplifies-encryption-changes-cross-account-snapshot-restores/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-e9ca61fdf72348",
+      "title": "Amazon CloudWatch Logs subscription filters now support OpenTelemetry Protocol delivery",
+      "summary": "Amazon CloudWatch Logs subscription filters can now deliver logs and traces directly to OpenTelemetry Protocol (OTLP) endpoints over HTTP. Subscription filters give you near real-time delivery of log and trace events from CloudWatch to destinations such as Amazon Kinesis Data Streams, Amazon Data Firehose, and AWS Lambda. Teams that standardize on OpenTelemetry send telemetry to their chosen backend over OTLP.…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "cloudwatch",
+        "kinesis",
+        "lambda"
+      ],
+      "mapping": [
+        {
+          "service": "cloudwatch",
+          "method": "title-exact",
+          "term": "Amazon CloudWatch",
+          "basis": "Exact title phrase: Amazon CloudWatch"
+        },
+        {
+          "service": "kinesis",
+          "method": "component-exact",
+          "term": "Amazon Kinesis Data Streams",
+          "basis": "Exact summary phrase: Amazon Kinesis Data Streams"
+        },
+        {
+          "service": "lambda",
+          "method": "component-exact",
+          "term": "AWS Lambda",
+          "basis": "Exact summary phrase: AWS Lambda"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon CloudWatch; Exact summary phrase: Amazon Kinesis Data Streams; Exact summary phrase: AWS Lambda. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-16T08:00:00Z",
+      "retrievedAt": "2026-12-17T11:41:28Z",
+      "expiresAt": "2027-01-15T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-logs-otlp-delivery/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-217-aws",
+      "title": "Issue with Media Resource Manager - API authentication and authorization issues (CVE-2026-151562, CVE-2026-152803, CVE-CVE-2026-152804)",
+      "summary": "Bulletin ID: 2026-217-AWS Publication Date: 12/15/2026 11:00 AM PST Description: We identified CVE-2026-151562, an issue in the Cognito user pool configuration of Media Resource Manager versions before 1.0.4. An authenticated user could update attributes on their own user profile that the deployment used to determine administrator status, and obtain administrator access to the deployment. We identified…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "cognito"
+      ],
+      "mapping": [
+        {
+          "service": "cognito",
+          "method": "component-exact",
+          "term": "Cognito user pool",
+          "basis": "Exact summary phrase: Cognito user pool"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Cognito user pool. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-15T21:24:53Z",
+      "retrievedAt": "2026-12-16T01:12:51Z",
+      "expiresAt": "2027-01-29T21:24:53Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-217-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-9c371d651e9052",
+      "title": "AWS Quick extends trusted identity propagation to IAM-federated users",
+      "summary": "AWS Quick now supports trusted identity propagation for IAM-federated users. When users query data through the Amazon Redshift and Amazon Athena connectors, or retrieve content from Amazon Bedrock managed knowledge bases, Quick passes each user's identity with the request, and AWS CloudTrail records which user made it. For data governed by AWS Lake Formation, permissions defined in Lake Formation, including table-…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "athena",
+        "cloudtrail"
+      ],
+      "mapping": [
+        {
+          "service": "athena",
+          "method": "component-exact",
+          "term": "Amazon Athena",
+          "basis": "Exact summary phrase: Amazon Athena"
+        },
+        {
+          "service": "cloudtrail",
+          "method": "component-exact",
+          "term": "AWS CloudTrail",
+          "basis": "Exact summary phrase: AWS CloudTrail"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Amazon Athena; Exact summary phrase: AWS CloudTrail. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-15T18:52:00Z",
+      "retrievedAt": "2026-12-17T11:41:28Z",
+      "expiresAt": "2027-01-14T18:52:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-eced05477973e4",
+      "title": "Amazon VPC Flow Logs adds support for AWS Transit Gateway NAT, routing policy, and firewall context",
+      "summary": "Amazon VPC Flow Logs now makes it easier to operate and troubleshoot AWS Transit Gateway networks. To give you visibility into Transit Gateway's newest capabilities: 1:1 NAT , policy-based routing , and context sharing with firewalls , VPC Flow Logs adds four new fields. Two show NAT-translated addresses. One counts packets dropped because no policy rule matched. One records the source context sent to your…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "vpc"
+      ],
+      "mapping": [
+        {
+          "service": "vpc",
+          "method": "title-exact",
+          "term": "VPC Flow Logs",
+          "basis": "Exact title phrase: VPC Flow Logs"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: VPC Flow Logs. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-15T08:00:00Z",
+      "retrievedAt": "2026-12-16T01:12:51Z",
+      "expiresAt": "2027-01-14T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-216-aws",
+      "title": "Issue with AWS Defect Detection Application - Edge CV Portal authorization issues (CVE-2026-150126, CVE-2026-150290, CVE-2026-150291) Scope: AWS",
+      "summary": "Bulletin ID: 2026-216-AWS Publication Date: 12/14/2026 12:00 PM PST Description: We are aware of CVE-2026-150126, an issue in the Edge CV Portal in AWS Defect Detection Application before commit d02a182b. Authorization bypass through a user-controlled bucket name might allow an authenticated remote user to read and write objects in Amazon S3 buckets outside their use case, via a crafted S3 location. We are aware of…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "s3"
+      ],
+      "mapping": [
+        {
+          "service": "s3",
+          "method": "component-exact",
+          "term": "Amazon S3",
+          "basis": "Exact summary phrase: Amazon S3"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Amazon S3. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-14T22:00:47Z",
+      "retrievedAt": "2026-12-14T22:40:58Z",
+      "expiresAt": "2027-01-28T22:00:47Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-216-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-215-aws",
+      "title": "CVE-2026-150272 - Missing authentication for the Chef local mode server in the AWS-ApplyChefRecipes document in AWS Systems Manager",
+      "summary": "Bulletin ID: 2026-215-AWS Publication Date: 12/14/2026 09:30 AM PST Description: We are aware of CVE-2026-150272, an issue in the AWS-ApplyChefRecipes document in AWS Systems Manager when it runs with Chef Client 11 or 12. During an active document run, Chef local mode starts a local server without authentication, which might allow a local user on the managed instance to run code as root. Linux and Windows…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "systemsmanager"
+      ],
+      "mapping": [
+        {
+          "service": "systemsmanager",
+          "method": "title-exact",
+          "term": "AWS Systems Manager",
+          "basis": "Exact title phrase: AWS Systems Manager"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS Systems Manager. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-14T17:54:16Z",
+      "retrievedAt": "2026-12-14T22:40:58Z",
+      "expiresAt": "2027-01-28T17:54:16Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-215-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-0986c14ffa0790",
+      "title": "The AWS assistant now provides general guidance to AWS Management Console users without IAM permissions",
+      "summary": "Starting today, the AWS assistant provides guidance based on public AWS knowledge to all AWS Management Console users, without requiring them to set up AWS Identity and Access Management (IAM) permissions. There's no additional cost, and administrators don't need to take any action. Users who already have full assistant permissions see no change. For users without IAM permissions, the assistant doesn't access…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "iam"
+      ],
+      "mapping": [
+        {
+          "service": "iam",
+          "method": "component-exact",
+          "term": "AWS Identity and Access Management",
+          "basis": "Exact summary phrase: AWS Identity and Access Management"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: AWS Identity and Access Management. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-14T08:00:00Z",
+      "retrievedAt": "2026-12-14T22:40:58Z",
+      "expiresAt": "2027-01-13T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assistant-without-iam-permissions/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-securityhub-doc-history-9851275e1a7b40",
+      "title": "Security Hub at no extra charge, with an optional Essentials plan",
+      "summary": "You can now use Security Hub without the Security Hub Essentials plan, at no extra charge along with Security Hub CSPM, Amazon GuardDuty, or Amazon Inspector. Security Hub ingests and aggregates findings from these services, and includes automation rules and Jira Cloud and ServiceNow integrations. The Essentials plan is an optional paid plan that adds exposure findings, resource and AI inventory, SBOM, remediation…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "securityhub",
+        "guardduty"
+      ],
+      "mapping": [
+        {
+          "service": "securityhub",
+          "method": "fixed-source",
+          "term": "AWS Security Hub documentation history",
+          "basis": "Source feed is scoped to securityhub"
+        },
+        {
+          "service": "guardduty",
+          "method": "component-exact",
+          "term": "Amazon GuardDuty",
+          "basis": "Exact summary phrase: Amazon GuardDuty"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Source feed is scoped to securityhub; Exact summary phrase: Amazon GuardDuty. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-11T19:00:00Z",
+      "retrievedAt": "2026-12-16T15:58:47Z",
+      "expiresAt": "2027-01-25T19:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-doc-update",
+        "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/doc-history.html",
+        "feedLabel": "AWS Security Hub documentation history",
+        "feedUrl": "https://docs.aws.amazon.com/securityhub/latest/userguide/aws-security-hub-doc-updates.rss"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-e382684c245e6f",
+      "title": "Amazon S3 Vectors now supports server access logging",
+      "summary": "Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets. You can track requests to your vector buckets and indexes, including vector writes and queries, to support security audits, access analysis, and cost attribution. Log delivery is available at no additional cost, and you pay only for the storage of the log files. When you enable server…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "s3"
+      ],
+      "mapping": [
+        {
+          "service": "s3",
+          "method": "title-exact",
+          "term": "Amazon S3",
+          "basis": "Exact title phrase: Amazon S3"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon S3. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-11T14:00:00Z",
+      "retrievedAt": "2026-12-11T21:58:29Z",
+      "expiresAt": "2027-01-10T14:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-33600bf98a173a",
+      "title": "AWS IAM extends the no-cost unused access analyzer to all accounts that disable role manager",
+      "summary": "Starting today, AWS Identity and Access Management (IAM) provides every account that disables role manager with a no-cost unused access analyzer in IAM Access Analyzer for 120 days, once per account. Previously, the no-cost period was 90 days, and only accounts created using the new AWS experience, where role manager is enabled by default, received the no-cost analyzer. The analyzer reports unused permissions…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "iam"
+      ],
+      "mapping": [
+        {
+          "service": "iam",
+          "method": "title-exact",
+          "term": "AWS IAM",
+          "basis": "Exact title phrase: AWS IAM"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS IAM. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-11T08:00:00Z",
+      "retrievedAt": "2026-12-12T20:44:46Z",
+      "expiresAt": "2027-01-10T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-1ccbf47cdc4ca3",
+      "title": "AWS Network Load Balancer now supports QUIC Connection ID Encryption",
+      "summary": "AWS Network Load Balancer (NLB) now supports QUIC Connection ID (CID) Encryption, which protects session privacy by encrypting the routing information carried in QUIC Connection IDs. This capability builds on NLB's QUIC passthrough support and prevents external observers from tracking connections or mapping your backend infrastructure. When you enable CID Encryption, NLB generates encryption keys, and stores them…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "elb"
+      ],
+      "mapping": [
+        {
+          "service": "elb",
+          "method": "title-exact",
+          "term": "Network Load Balancer",
+          "basis": "Exact title phrase: Network Load Balancer"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Network Load Balancer. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-11T08:00:00Z",
+      "retrievedAt": "2026-12-11T21:58:29Z",
+      "expiresAt": "2027-01-10T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-a80334a111b603",
+      "title": "AWS Advanced Rust Driver Wrapper is generally available",
+      "summary": "The Amazon Web Services (AWS) Advanced Rust Driver Wrapper is now generally available for use with Amazon RDS and Amazon Aurora PostgreSQL and MySQL-compatible databases. This advanced database driver reduces RDS Blue/Green switchover, Aurora Global database switchover and database failover times, improving application availability. Additionally, it supports multiple authentication mechanisms for your database…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "rds"
+      ],
+      "mapping": [
+        {
+          "service": "rds",
+          "method": "component-exact",
+          "term": "Amazon RDS",
+          "basis": "Exact summary phrase: Amazon RDS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Amazon RDS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-10T19:00:00Z",
+      "retrievedAt": "2026-12-11T21:58:29Z",
+      "expiresAt": "2027-01-09T19:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-rust-driver-wrapper-ga/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-210-aws",
+      "title": "CVE-2026-146623 - Unverified ownership of the CDK bootstrap asset S3 bucket in the Aspire.Hosting.AWS .NET package",
+      "summary": "Bulletin ID: 2026-210-AWS Publication Date: 12/08/2026 11:30 AM PST Description: We identified CVE-2026-146623, an issue in the AWS CDK stack provisioning of Aspire.Hosting.AWS. Unverified ownership of the AWS CDK bootstrap asset Amazon S3 bucket in the provisioning component in the AWS Aspire.Hosting.AWS .NET package from 13.3.0 before 13.7.4 might allow a remote unauthenticated actor to read CDK file assets…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "s3"
+      ],
+      "mapping": [
+        {
+          "service": "s3",
+          "method": "title-exact",
+          "term": "S3 bucket",
+          "basis": "Exact title phrase: S3 bucket"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: S3 bucket. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-08T20:27:26Z",
+      "retrievedAt": "2026-12-09T18:58:18Z",
+      "expiresAt": "2027-01-22T20:27:26Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-210-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-913181fc87416b",
+      "title": "Amazon RDS for MySQL announces Amazon RDS Extended Support minor versions 5.7.44-rds.20261202 and 8.0.46-rds.20261202",
+      "summary": "Amazon Relational Database Service (RDS) for MySQL announces Amazon RDS Extended Support minor versions 5.7.44-rds.20261202 and 8.0.46-rds.20261202. For more details, refer to the Amazon RDS for MySQL release notes . Amazon RDS Extended Support provides up to three additional years of fixes for critical Common Vulnerabilities and Exposures (CVE) and bugs beyond a major version's end of standard support date, giving…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "rds"
+      ],
+      "mapping": [
+        {
+          "service": "rds",
+          "method": "title-exact",
+          "term": "Amazon RDS",
+          "basis": "Exact title phrase: Amazon RDS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon RDS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-08T17:00:00Z",
+      "retrievedAt": "2026-12-09T18:58:18Z",
+      "expiresAt": "2027-01-07T17:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-mysql-extended-support-minor-5744-8046-rds/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-blog-c76db5f87057f5",
+      "title": "Using ML-KEM keys in AWS KMS to replace RSA encryption",
+      "summary": "Many applications encrypt data keys and other secrets with an RSA key in AWS Key Management Service (AWS KMS). This post shows you how to help protect those secrets with a quantum-resistant alternative. AWS KMS is a managed service for creating and controlling the cryptographic keys that protect your data. It now supports Module-Lattice-Based Key-Encapsulation […] Many applications encrypt data keys and other…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "kms"
+      ],
+      "mapping": [
+        {
+          "service": "kms",
+          "method": "title-exact",
+          "term": "AWS KMS",
+          "basis": "Exact title phrase: AWS KMS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS KMS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-07T20:04:04Z",
+      "retrievedAt": "2026-12-08T16:44:09Z",
+      "expiresAt": "2027-01-21T20:04:04Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-research",
+        "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/",
+        "feedLabel": "AWS Security Blog",
+        "feedUrl": "https://aws.amazon.com/blogs/security/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-organizations-doc-history-31018aec45ac40",
+      "title": "One-time passcode verification for account invitations",
+      "summary": "AWS might now require a one-time passcode (OTP) to verify account ownership when accepting an invitation to join an organization. When verification is required, AWS sends the OTP to the primary email address of the invited account. Added troubleshooting guidance and CloudTrail logging examples for the ResendOneTimePasscode and AcceptHandshake operations.",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "organizations"
+      ],
+      "mapping": [
+        {
+          "service": "organizations",
+          "method": "fixed-source",
+          "term": "AWS Organizations release notes",
+          "basis": "Source feed is scoped to organizations"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Source feed is scoped to organizations. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-07T19:00:00Z",
+      "retrievedAt": "2026-12-08T16:44:09Z",
+      "expiresAt": "2027-01-21T19:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-doc-update",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_invites.html",
+        "feedLabel": "AWS Organizations release notes",
+        "feedUrl": "https://docs.aws.amazon.com/organizations/latest/userguide/aws-organizations-release-notes.rss"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-7340d2d4b9ab1e",
+      "title": "Amazon Redshift Serverless now lets you run SQL within seconds with no setup",
+      "summary": "Amazon Redshift now offers a new Amazon Redshift Serverless express configuration experience that lets you start running SQL on your data in about 2 seconds, with no compute or networking setup required. Through a service-managed regional endpoint, you can query data registered in the AWS Glue Data Catalog , including Redshift Managed Storage registered through Amazon Redshift federated permissions , Amazon S3…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "s3"
+      ],
+      "mapping": [
+        {
+          "service": "s3",
+          "method": "component-exact",
+          "term": "Amazon S3",
+          "basis": "Exact summary phrase: Amazon S3"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Amazon S3. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-12-01T14:00:00Z",
+      "retrievedAt": "2026-12-01T23:53:28Z",
+      "expiresAt": "2026-12-31T14:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-a26ebdc06119dc",
+      "title": "Amazon CloudWatch now supports profiles (preview)",
+      "summary": "Today, AWS announces the public preview of profiles in Amazon CloudWatch, OpenTelemetry-native profiling that shows which functions consume the most processor time and memory. Identifying performance bottlenecks and troubleshooting slowdowns in a running application is challenging. Developers and AI agents can now use CloudWatch profiles to find the root cause of an issue down to a specific function and to…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "cloudwatch"
+      ],
+      "mapping": [
+        {
+          "service": "cloudwatch",
+          "method": "title-exact",
+          "term": "Amazon CloudWatch",
+          "basis": "Exact title phrase: Amazon CloudWatch"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon CloudWatch. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-29T08:00:00Z",
+      "retrievedAt": "2026-11-30T16:56:28Z",
+      "expiresAt": "2026-12-29T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-profiles-preview/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-5bff4129d56c94",
+      "title": "AWS Backup now protects on-premises and self-managed workloads",
+      "summary": "AWS Backup now extends centralized data protection to on-premises resources and self-managed workloads on AWS, using Cohesity data protection technology. You can unify protection of your AWS and on-premises workloads under one backup strategy, with the same backup policies, vaults, and security controls you already use in AWS. AWS Backup now protects physical servers, NAS file shares, and VMware virtual machines on…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "detection-change",
+      "services": [
+        "backup"
+      ],
+      "mapping": [
+        {
+          "service": "backup",
+          "method": "title-exact",
+          "term": "AWS Backup",
+          "basis": "Exact title phrase: AWS Backup"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS Backup. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-29T08:00:00Z",
+      "retrievedAt": "2026-11-30T16:56:28Z",
+      "expiresAt": "2026-12-29T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-on-premises-self-managed-workloads/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-4fe6be1f2c3f1d",
+      "title": "Observations in Amazon CloudWatch for proactive incident detection (Preview)",
+      "summary": "Amazon CloudWatch announces observations, a proactive intelligence capability that continuously analyzes your telemetry to detect issues in your services and AI agents. Alarms catch only the conditions you anticipate, so they can miss creeping latency, errors in unmonitored areas, and environment changes. CloudWatch learns what normal looks like for each service and agent, picks the signals to watch, and adapts as…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "cloudwatch"
+      ],
+      "mapping": [
+        {
+          "service": "cloudwatch",
+          "method": "title-exact",
+          "term": "Amazon CloudWatch",
+          "basis": "Exact title phrase: Amazon CloudWatch"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon CloudWatch. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-29T08:00:00Z",
+      "retrievedAt": "2026-11-30T16:56:28Z",
+      "expiresAt": "2026-12-29T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-44b55806b0d92f",
+      "title": "Amazon CloudWatch announces basic OpenTelemetry enrichment at no additional cost",
+      "summary": "Amazon CloudWatch now offers basic OpenTelemetry enrichment for AWS service metrics at no additional cost. Basic enrichment turns the metrics that AWS services publish to CloudWatch into OpenTelemetry data points you can query with PromQL. It covers metrics that identify a resource, such as Amazon EC2 CPUUtilization with an InstanceId dimension. Enriched metrics get resource attributes for the Amazon Resource Name…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "cloudwatch",
+        "ec2"
+      ],
+      "mapping": [
+        {
+          "service": "cloudwatch",
+          "method": "title-exact",
+          "term": "Amazon CloudWatch",
+          "basis": "Exact title phrase: Amazon CloudWatch"
+        },
+        {
+          "service": "ec2",
+          "method": "component-exact",
+          "term": "Amazon EC2",
+          "basis": "Exact summary phrase: Amazon EC2"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon CloudWatch; Exact summary phrase: Amazon EC2. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-27T21:03:00Z",
+      "retrievedAt": "2026-11-28T14:12:39Z",
+      "expiresAt": "2026-12-27T21:03:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-opentelemetry-enrichment/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-8f6504569d9459",
+      "title": "Amazon RDS for PostgreSQL supports minor versions 18.7, 17.12, 16.16, 15.20, and 14.25",
+      "summary": "Amazon Relational Database Service (RDS) for PostgreSQL now supports the latest minor versions 18.7, 17.12, 16.16, 15.20, and 14.25. We recommend that you upgrade to the latest minor versions to address Common Vulnerabilities and Exposures (CVEs) in prior versions of PostgreSQL, and to benefit from the bug fixes and improvements added by the PostgreSQL community. You can upgrade your databases during scheduled…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "rds"
+      ],
+      "mapping": [
+        {
+          "service": "rds",
+          "method": "title-exact",
+          "term": "Amazon RDS",
+          "basis": "Exact title phrase: Amazon RDS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon RDS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-26T17:00:00Z",
+      "retrievedAt": "2026-11-27T15:06:29Z",
+      "expiresAt": "2026-12-26T17:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-rds-postgresql-18-7-17-12-16-16-15-20-14-25/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-blog-56cf20a87574cc",
+      "title": "Secure agentic access to AWS with Enterprise-Managed Authorization",
+      "summary": "AWS Sign-In is introducing support for Enterprise-Managed Authorization (EMA) using the Identity Assertion JWT Authorization Grant (ID-JAG), enabling organizations to securely authorize AI agents to access AWS MCP Server through their existing enterprise identity providers (IdPs), such as Okta. With this capability, organizations can centrally manage which applications can access Amazon Web Services (AWS) resources…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "iam"
+      ],
+      "mapping": [
+        {
+          "service": "iam",
+          "method": "component-exact",
+          "term": "AWS Identity and Access Management",
+          "basis": "Exact summary phrase: AWS Identity and Access Management"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: AWS Identity and Access Management. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-25T21:00:37Z",
+      "retrievedAt": "2026-11-26T15:18:13Z",
+      "expiresAt": "2027-01-09T21:00:37Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-research",
+        "url": "https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/",
+        "feedLabel": "AWS Security Blog",
+        "feedUrl": "https://aws.amazon.com/blogs/security/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-203-aws",
+      "title": "CVE-2026-134070 - Improper input sanitization in the AWS Config remediation runbook AWSConfigRemediation-EnableSystemsManagerSessionManagerAuditLogsToS3",
+      "summary": "Bulletin ID: 2026-203-AWS Publication Date: 11/25/2026 11:30 AM PST Description: AWS Systems Manager Automation provides AWS-managed runbooks that customers can run directly or through integrations such as AWS Config remediation. Session Manager, a capability of AWS Systems Manager, stores each account's regional session preferences in the SSM-SessionManagerRunShell document. We identified CVE-2026-134070, where…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "config",
+        "systemsmanager"
       ],
       "mapping": [
         {
@@ -542,28 +1353,22 @@
           "basis": "Exact title phrase: AWS Config"
         },
         {
-          "service": "ec2",
+          "service": "systemsmanager",
           "method": "component-exact",
-          "term": "Amazon EC2",
-          "basis": "Exact summary phrase: Amazon EC2"
-        },
-        {
-          "service": "organizations",
-          "method": "component-exact",
-          "term": "AWS Organizations",
-          "basis": "Exact summary phrase: AWS Organizations"
+          "term": "AWS Systems Manager",
+          "basis": "Exact summary phrase: AWS Systems Manager"
         }
       ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS Config; Exact summary phrase: Amazon EC2; Exact summary phrase: AWS Organizations. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-02T15:00:00Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-02T15:00:00Z",
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS Config; Exact summary phrase: AWS Systems Manager. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-25T19:41:20Z",
+      "retrievedAt": "2026-11-26T15:18:13Z",
+      "expiresAt": "2027-01-09T19:41:20Z",
       "source": {
         "publisher": "AWS",
-        "kind": "official-update",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/aws-config-new-resource-types/",
-        "feedLabel": "AWS What's New",
-        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-203-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
       },
       "references": [],
       "review": {
@@ -572,87 +1377,24 @@
       }
     },
     {
-      "id": "news-guardduty-doc-history-91009e6a012bf2",
-      "title": "New feature - Custom Detection Rules",
-      "summary": "GuardDuty introduces Custom Detection Rules, a curated library of detection rules aligned with threat actor techniques. You can browse, enable, and manage rules to detect specific techniques in your environment. For more information, see Custom Detection Rules .",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "detection-change",
-      "services": [
-        "guardduty"
-      ],
-      "mapping": [
-        {
-          "service": "guardduty",
-          "method": "fixed-source",
-          "term": "Amazon GuardDuty documentation history",
-          "basis": "Source feed is scoped to guardduty"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Source feed is scoped to guardduty. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-01T19:00:00Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-16T19:00:00Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-doc-update",
-        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/doc-history.html",
-        "feedLabel": "Amazon GuardDuty documentation history",
-        "feedUrl": "https://docs.aws.amazon.com/guardduty/latest/ug/amazon-guardduty-doc-history.rss"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-whats-new-f5b7e8abfc2f6a",
-      "title": "Amazon Kinesis Data Streams now supports a dry run feature to validate API requests",
-      "summary": "Amazon Kinesis Data Streams now supports a dry run feature to check whether an API request would succeed without executing the operation. Customers can now set the new optional parameter ‘DryRun’ to true in their API requests to validate permissions before interacting with a stream in production. Previously, customers had no safe way to test whether their application had the correct permissions to access a stream.…",
+      "id": "news-aws-whats-new-c143e8f690ffb9",
+      "title": "AWS IAM extends trusted identity propagation to IAM federation and IAM Roles Anywhere, and simplifies it in IAM Identity Center",
+      "summary": "Trusted identity propagation (TIP) carries the identity of a human user or workload with requests to supported AWS Services. Customers can use that identity in IAM policy conditions for access control and to identify the originating human user or workload in AWS CloudTrail. AWS is expanding TIP to AWS Identity and Access Management (IAM) federation and IAM Roles Anywhere , while simplifying the existing TIP…",
       "whyItMatters": "",
       "checks": [],
       "category": "policy-change",
       "services": [
-        "kinesis"
-      ],
-      "mapping": [
-        {
-          "service": "kinesis",
-          "method": "title-exact",
-          "term": "Amazon Kinesis Data Streams",
-          "basis": "Exact title phrase: Amazon Kinesis Data Streams"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon Kinesis Data Streams. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-09-01T19:00:00Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-01T19:00:00Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-update",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-kinesis-data-streams-api/",
-        "feedLabel": "AWS What's New",
-        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-security-blog-cb1e5498bed1ab",
-      "title": "Automate IAM Identity Center governance with continuous discovery and reporting",
-      "summary": "AWS IAM Identity Center integrates with external identity provider (IdP) to provide customers with a centralized authentication and authorization solution for AWS resources across AWS Organizations. AWS continues to invest into IAM Identity Center with a growing number of AWS services that natively integrate with IAM Identity Center. As your AWS organization scales, maintaining visibility […] AWS IAM Identity…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "policy-change",
-      "services": [
+        "iam",
         "identity-center",
-        "organizations"
+        "cloudtrail"
       ],
       "mapping": [
+        {
+          "service": "iam",
+          "method": "title-exact",
+          "term": "AWS IAM",
+          "basis": "Exact title phrase: AWS IAM"
+        },
         {
           "service": "identity-center",
           "method": "title-exact",
@@ -660,20 +1402,55 @@
           "basis": "Exact title phrase: IAM Identity Center"
         },
         {
-          "service": "organizations",
+          "service": "cloudtrail",
           "method": "component-exact",
-          "term": "AWS Organizations",
-          "basis": "Exact summary phrase: AWS Organizations"
+          "term": "AWS CloudTrail",
+          "basis": "Exact summary phrase: AWS CloudTrail"
         }
       ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: IAM Identity Center; Exact summary phrase: AWS Organizations. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-08-31T17:18:31Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-15T17:18:31Z",
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS IAM; Exact title phrase: IAM Identity Center; Exact summary phrase: AWS CloudTrail. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-25T06:00:00Z",
+      "retrievedAt": "2026-11-26T15:18:13Z",
+      "expiresAt": "2026-12-25T06:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-blog-43b3546b441264",
+      "title": "Delegate user access to AI agents with Amazon Cognito token exchange",
+      "summary": "Suppose you use a restaurant review app to check reviews, book tables, and email invitations to your friends. With OAuth 2.0, the app sends you to the authorization server that your email provider trusts, where you sign in and approve only the access the app requested, such as the contacts.read and messages.send scopes. The review […] Suppose you use a restaurant review app to check reviews, book tables, and email…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "cognito"
+      ],
+      "mapping": [
+        {
+          "service": "cognito",
+          "method": "title-exact",
+          "term": "Amazon Cognito",
+          "basis": "Exact title phrase: Amazon Cognito"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon Cognito. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-24T20:01:08Z",
+      "retrievedAt": "2026-11-25T15:36:40Z",
+      "expiresAt": "2027-01-08T20:01:08Z",
       "source": {
         "publisher": "AWS",
         "kind": "official-research",
-        "url": "https://aws.amazon.com/blogs/security/automate-iam-identity-center-governance-with-continuous-discovery-and-reporting/",
+        "url": "https://aws.amazon.com/blogs/security/delegate-user-access-to-ai-agents-with-amazon-cognito-token-exchange/",
         "feedLabel": "AWS Security Blog",
         "feedUrl": "https://aws.amazon.com/blogs/security/feed/"
       },
@@ -684,75 +1461,40 @@
       }
     },
     {
-      "id": "news-aws-security-blog-2478bf11bf98e1",
-      "title": "Propagate user authorization context in AI agents with Amazon Bedrock AgentCore",
-      "summary": "Many teams now deploy AI agents that pull from Amazon DynamoDB tables, document repositories, software as a service (SaaS) platforms, and internal knowledge bases to answer questions and automate workflows. A key risk in these deployments is that the agent has no awareness of who’s asking, so it might return data the user shouldn’t see. […] Many teams now deploy AI agents that pull from Amazon DynamoDB tables…",
+      "id": "news-aws-whats-new-3fc6bfada0a0c9",
+      "title": "AWS CloudFormation makes resource coverage comprehensive with 206 new types",
+      "summary": "AWS CloudFormation now supports 206 additional resource types across 88 services, including Amazon SageMaker Hub, Amazon Bedrock AgentCore PolicyEngine, and Amazon EC2 Snapshot. This closes key gaps in CloudFormation coverage and helps customers to standardize on safe and scalable infrastructure management workflows. The launch utilized a new AI-driven internal framework to collapse the costs of onboarding resource…",
       "whyItMatters": "",
       "checks": [],
       "category": "policy-change",
       "services": [
-        "dynamodb"
+        "cloudformation",
+        "ec2"
       ],
       "mapping": [
         {
-          "service": "dynamodb",
-          "method": "component-exact",
-          "term": "Amazon DynamoDB",
-          "basis": "Exact summary phrase: Amazon DynamoDB"
-        }
-      ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Amazon DynamoDB. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-08-19T17:24:15Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-03T17:24:15Z",
-      "source": {
-        "publisher": "AWS",
-        "kind": "official-research",
-        "url": "https://aws.amazon.com/blogs/security/propagate-user-authorization-context-in-ai-agents-with-amazon-bedrock-agentcore/",
-        "feedLabel": "AWS Security Blog",
-        "feedUrl": "https://aws.amazon.com/blogs/security/feed/"
-      },
-      "references": [],
-      "review": {
-        "status": "pending",
-        "reviewedAt": null
-      }
-    },
-    {
-      "id": "news-aws-security-blog-7f14f0576e9fa0",
-      "title": "Implement custom authentication for tools integration using request Lambda interceptor in AgentCore Gateway",
-      "summary": "When deploying AI agents with Amazon Bedrock AgentCore, organizations benefit from built-in modern support for OAuth 2.0, AWS Identity and Access Management (IAM), and API key authentication through Amazon Bedrock AgentCore Gateway. However, some enterprise environments still use legacy authentication mechanisms such as HTTP Basic Authentication (Basic Auth) (RFC 7617). The extensible architecture of AgentCore […]…",
-      "whyItMatters": "",
-      "checks": [],
-      "category": "policy-change",
-      "services": [
-        "iam",
-        "lambda"
-      ],
-      "mapping": [
-        {
-          "service": "iam",
-          "method": "component-exact",
-          "term": "AWS Identity and Access Management",
-          "basis": "Exact summary phrase: AWS Identity and Access Management"
+          "service": "cloudformation",
+          "method": "title-exact",
+          "term": "AWS CloudFormation",
+          "basis": "Exact title phrase: AWS CloudFormation"
         },
         {
-          "service": "lambda",
+          "service": "ec2",
           "method": "component-exact",
-          "term": "AWS Lambda",
-          "basis": "Exact summary phrase: AWS Lambda"
+          "term": "Amazon EC2",
+          "basis": "Exact summary phrase: Amazon EC2"
         }
       ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: AWS Identity and Access Management; Exact summary phrase: AWS Lambda. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-08-18T20:46:26Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-10-02T20:46:26Z",
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS CloudFormation; Exact summary phrase: Amazon EC2. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-24T20:00:00Z",
+      "retrievedAt": "2026-11-25T15:36:40Z",
+      "expiresAt": "2026-12-24T20:00:00Z",
       "source": {
         "publisher": "AWS",
-        "kind": "official-research",
-        "url": "https://aws.amazon.com/blogs/security/implement-custom-authentication-for-tools-integration-using-request-lambda-interceptor-in-agentcore-gateway/",
-        "feedLabel": "AWS Security Blog",
-        "feedUrl": "https://aws.amazon.com/blogs/security/feed/"
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-coverage-expansion/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
       },
       "references": [],
       "review": {
@@ -761,33 +1503,285 @@
       }
     },
     {
-      "id": "news-securityhub-doc-history-b8ec80bb536d59",
-      "title": "Updated security controls",
-      "summary": "Security Hub CSPM removed the EFS.6 control from the AWS Foundational Security Best Practices (FSBP) standard . This control remains available in the NIST SP 800-53 Rev. 5, NIST SP 800-171 Revision 2, and PCI DSS v4.0.1 standards.",
+      "id": "news-aws-security-bulletins-2026-201-aws",
+      "title": "CVE-2026-135414 - Server-side request forgery in snapshot repository registration in Amazon OpenSearch Service",
+      "summary": "Bulletin ID: 2026-201-AWS Publication Date: 11/24/2026 11:15 AM PST Description: Amazon OpenSearch Service is a managed service for deploying, operating, and scaling OpenSearch clusters in the AWS Cloud. We identified CVE-2026-135414, an issue in snapshot repository registration in Amazon OpenSearch Service. A user with snapshot management permissions on a domain could set a repository endpoint that caused the…",
       "whyItMatters": "",
       "checks": [],
-      "category": "detection-change",
+      "category": "vulnerability",
       "services": [
-        "securityhub"
+        "opensearch"
       ],
       "mapping": [
         {
-          "service": "securityhub",
-          "method": "fixed-source",
-          "term": "AWS Security Hub documentation history",
-          "basis": "Source feed is scoped to securityhub"
+          "service": "opensearch",
+          "method": "title-exact",
+          "term": "Amazon OpenSearch Service",
+          "basis": "Exact title phrase: Amazon OpenSearch Service"
         }
       ],
-      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Source feed is scoped to securityhub. Human review and primary-source corroboration required.",
-      "publishedAt": "2026-08-03T19:00:00Z",
-      "retrievedAt": "2026-09-12T07:50:48Z",
-      "expiresAt": "2026-09-17T19:00:00Z",
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon OpenSearch Service. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-24T19:27:19Z",
+      "retrievedAt": "2026-11-25T15:36:40Z",
+      "expiresAt": "2027-01-08T19:27:19Z",
       "source": {
         "publisher": "AWS",
-        "kind": "official-doc-update",
-        "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/doc-history.html",
-        "feedLabel": "AWS Security Hub documentation history",
-        "feedUrl": "https://docs.aws.amazon.com/securityhub/latest/userguide/aws-security-hub-doc-updates.rss"
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-201-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-200-aws",
+      "title": "CVE-2026-135614 - Sensitive data redaction bypass in the troubleshooting tool in Amazon ECS MCP Server",
+      "summary": "Bulletin ID: 2026-200-AWS Publication Date: 11/24/2026 11:00 AM PST Description: Amazon ECS MCP Server is an open-source Model Context Protocol server that lets AI agents and assistants manage and troubleshoot Amazon ECS workloads using the operator's AWS credentials. We identified CVE-2026-135614, an issue in the troubleshooting tool of the Amazon ECS MCP Server (awslabs.ecs-mcp-server) before 0.1.36. With the…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "ecs"
+      ],
+      "mapping": [
+        {
+          "service": "ecs",
+          "method": "title-exact",
+          "term": "Amazon ECS",
+          "basis": "Exact title phrase: Amazon ECS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon ECS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-24T19:27:19Z",
+      "retrievedAt": "2026-11-25T15:36:40Z",
+      "expiresAt": "2027-01-08T19:27:19Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-200-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-security-bulletins-2026-197-aws",
+      "title": "CVE-2026-134069 - Use of a default cryptographic key in the instance registration of Amazon SSM Agent on AWS Windows Server AMIs",
+      "summary": "Bulletin ID: 2026-197-AWS Publication Date: 11/23/2026 13:30 PM PST Description: Amazon SSM Agent is the AWS Systems Manager agent that runs on EC2 instances so they can be managed through Systems Manager. We identified CVE-2026-134069, an issue in Amazon SSM Agent on AWS-provided Windows Server AMIs released before 2026-09-09, where instances launched from the same AMI shared one instance registration key. On…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "systemsmanager"
+      ],
+      "mapping": [
+        {
+          "service": "systemsmanager",
+          "method": "title-exact",
+          "term": "SSM Agent",
+          "basis": "Exact title phrase: SSM Agent"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: SSM Agent. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-23T21:54:18Z",
+      "retrievedAt": "2026-11-24T15:53:55Z",
+      "expiresAt": "2027-01-07T21:54:18Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-bulletin",
+        "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-197-aws/",
+        "feedLabel": "AWS Security Bulletins",
+        "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-6663447fba46f2",
+      "title": "AWS Global Accelerator now preserves client IPs for NLBs with TLS listeners",
+      "summary": "AWS Global Accelerator now preserves the client IP address for traffic sent to Network Load Balancer (NLB) endpoints with TLS listeners. You can terminate TLS at your NLB and still see the original client IP address in your application. This means you can apply security groups, geo-blocking, rate limiting, fraud detection, audit logging, allowlists, and compliance controls based on the real client IP. Previously…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "elb"
+      ],
+      "mapping": [
+        {
+          "service": "elb",
+          "method": "component-exact",
+          "term": "Network Load Balancer",
+          "basis": "Exact summary phrase: Network Load Balancer"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Network Load Balancer. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-23T16:00:00Z",
+      "retrievedAt": "2026-11-24T15:53:55Z",
+      "expiresAt": "2026-12-23T16:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/global-accelerator-client-ip-nlb-tls/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-df2621c02d23a8",
+      "title": "Amazon SageMaker HyperPod launches a redesigned console experience for creating Amazon EKS-orchestrated clusters",
+      "summary": "Amazon SageMaker HyperPod now offers a redesigned AWS Management Console experience for creating clusters orchestrated by Amazon EKS. A guided workflow helps ML infrastructure administrators and platform teams set up networking, instance groups, storage, permissions, resiliency, observability, lifecycle scripts, and tags. Required settings are kept apart from optional ones. You enter only what is needed to create…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "eks"
+      ],
+      "mapping": [
+        {
+          "service": "eks",
+          "method": "title-exact",
+          "term": "Amazon EKS",
+          "basis": "Exact title phrase: Amazon EKS"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: Amazon EKS. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-23T08:00:00Z",
+      "retrievedAt": "2026-11-24T15:53:55Z",
+      "expiresAt": "2026-12-23T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-hyperpod-console-eks/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-8531bce6ba5efa",
+      "title": "AWS DevOps Agent adds Access Profiles and AWS Organizations",
+      "summary": "AWS DevOps Agent now gives you more ways to govern and control your AWS DevOps Agent instances. With the new Access Profiles feature you can link IAM IDC users in your Agent Spaces to specific permission sets. For example, you can use Access Profiles to limit the ability to create or update skills and memories to a select set of users. AWS Organizations support allows you to more easily configure your Agent Space's…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "policy-change",
+      "services": [
+        "organizations"
+      ],
+      "mapping": [
+        {
+          "service": "organizations",
+          "method": "title-exact",
+          "term": "AWS Organizations",
+          "basis": "Exact title phrase: AWS Organizations"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS Organizations. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-23T08:00:00Z",
+      "retrievedAt": "2026-11-25T15:36:40Z",
+      "expiresAt": "2026-12-23T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/devops-agent-access-profiles-orgs/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-69944a4c220de6",
+      "title": "Amazon Inspector expands runtime reachability analysis for ECR and EC2 findings",
+      "summary": "Amazon Inspector has expanded its vulnerability management capabilities with runtime reachability analysis for findings originating from Amazon Elastic Container Registry (Amazon ECR) and Amazon Elastic Compute Cloud (Amazon EC2) instances. Previously, Inspector reported every vulnerability found in a resource, including packages that were never used by applications. Security teams had to manually assess which…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "vulnerability",
+      "services": [
+        "ecr",
+        "ec2"
+      ],
+      "mapping": [
+        {
+          "service": "ecr",
+          "method": "component-exact",
+          "term": "Elastic Container Registry",
+          "basis": "Exact summary phrase: Elastic Container Registry"
+        },
+        {
+          "service": "ec2",
+          "method": "component-exact",
+          "term": "Amazon EC2",
+          "basis": "Exact summary phrase: Amazon EC2"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact summary phrase: Elastic Container Registry; Exact summary phrase: Amazon EC2. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-23T08:00:00Z",
+      "retrievedAt": "2026-11-24T15:53:55Z",
+      "expiresAt": "2026-12-23T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/inspector-runtime-reachability/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+      },
+      "references": [],
+      "review": {
+        "status": "pending",
+        "reviewedAt": null
+      }
+    },
+    {
+      "id": "news-aws-whats-new-110c1fda9acef0",
+      "title": "AWS Systems Manager Automation now automates operational tasks in Azure and Google Cloud",
+      "summary": "AWS Systems Manager Automation now lets you create custom workflows (runbooks) that can automate operational tasks across Microsoft Azure, Google Cloud, and AWS resources. Automation helps you make changes safely at scale, such as remediating misconfigurations or cleaning up idle resources. Runbooks can roll out in controlled batches, pause for approval, and stop if errors pass a threshold. Instead of maintaining…",
+      "whyItMatters": "",
+      "checks": [],
+      "category": "service-change",
+      "services": [
+        "systemsmanager"
+      ],
+      "mapping": [
+        {
+          "service": "systemsmanager",
+          "method": "title-exact",
+          "term": "AWS Systems Manager",
+          "basis": "Exact title phrase: AWS Systems Manager"
+        }
+      ],
+      "basis": "Automated candidate from an allowlisted feed. Mapping evidence: Exact title phrase: AWS Systems Manager. Human review and primary-source corroboration required.",
+      "publishedAt": "2026-11-23T08:00:00Z",
+      "retrievedAt": "2026-11-24T15:53:55Z",
+      "expiresAt": "2026-12-23T08:00:00Z",
+      "source": {
+        "publisher": "AWS",
+        "kind": "official-update",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-multicloud-automation/",
+        "feedLabel": "AWS What's New",
+        "feedUrl": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
       },
       "references": [],
       "review": {
